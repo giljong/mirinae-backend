@@ -1,0 +1,30 @@
+version: '3'
+services:
+  mysql:
+    image: mysql:8.0.23
+    restart: 'no'
+    container_name: health-server
+    environment:
+      - MYSQL_ROOT_USER=root
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=health-server
+      - MYSQL_ROOT_HOST=%
+      - TZ=Asia/Seoul
+    ports:
+      - '3360:3306'
+    command:
+      - 'mysqld'
+      - '--character-set-server=utf8mb4'
+      - '--collation-server=utf8mb4_unicode_ci'
+      - '--lower_case_table_names=1'
+    volumes:
+      - /Users/gilminjong/mysql-container/health-server:/var/lib/mysql
+  redis1:
+    image: redis
+    command: redis-server --requirepass root --port 6379
+    restart: 'no'
+    container_name: health-redis
+    ports:
+      - 6380:6379
+    volumes:
+      - /Users/gilminjong/mysql-container/health-redis:/data

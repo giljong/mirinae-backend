@@ -1,0 +1,10014 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+"""계좌"""
+type Account {
+  """ID"""
+  id: Int!
+
+  """계좌번호"""
+  accountNumber: String!
+
+  """예금주"""
+  accountHolder: String!
+
+  """은행"""
+  bank: Bank!
+}
+
+"""은행"""
+type Bank {
+  """ID"""
+  id: Int!
+
+  """은행 코드"""
+  code: String!
+
+  """은행명"""
+  name: String!
+}
+
+"""배너"""
+type Banner {
+  """배너 ID"""
+  id: Int!
+
+  """배너 위치"""
+  position: BannerPosition!
+
+  """시작일"""
+  startedAt: DateTime!
+
+  """종료일"""
+  endedAt: DateTime!
+
+  """가격"""
+  price: String!
+
+  """URL"""
+  url: String
+
+  """이미지 파일명"""
+  image: String!
+
+  """이미지 파일명"""
+  mobileImage: String
+
+  """생성일"""
+  createdAt: DateTime!
+}
+
+"""배너 위치"""
+enum BannerPosition {
+  TOP
+  HOME_POPUP
+  BOTTOM
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+"""검진 대분류"""
+type CheckupLargeType {
+  """ID"""
+  id: Int!
+
+  """정렬 순서"""
+  index: Int
+
+  """분류명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 중분류들"""
+  checkupMediumTypes: [CheckupMediumType!]
+}
+
+"""검진 중분류"""
+type CheckupMediumType {
+  """ID"""
+  id: Int!
+
+  """정렬 순서"""
+  index: Int
+
+  """분류명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 소분류들"""
+  checkupSmallTypes: [CheckupSmallType!]
+
+  """검진 대분류"""
+  checkupLargeType: CheckupLargeType
+}
+
+"""검진 소분류"""
+type CheckupSmallType {
+  """ID"""
+  id: Int!
+
+  """분류명"""
+  name: String!
+
+  """설명"""
+  description: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 중분류"""
+  checkupMediumType: CheckupMediumType!
+}
+
+"""의료 장비"""
+type ClinicDevice {
+  """ID"""
+  id: Int!
+
+  """코드"""
+  code: String!
+
+  """장비명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+}
+
+"""검진 항목"""
+type ClinicType {
+  """검진 항목 ID"""
+  id: Int!
+
+  """항목명"""
+  name: String!
+
+  """이미지 파일명"""
+  image: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+}
+
+"""법인"""
+type Corporation {
+  """로그인 ID"""
+  loginId: String!
+
+  """사업자 번호"""
+  corporateNumber: String!
+
+  """법인명"""
+  name: String!
+
+  """우편번호"""
+  zip: String
+
+  """주소"""
+  address: String
+
+  """상세 주소"""
+  addressDetail: String
+
+  """대표자명"""
+  representative: String!
+
+  """연락처"""
+  representativePhone: String!
+
+  """생성일"""
+  createdAt: DateTime!
+}
+
+"""기업"""
+type Enterprise {
+  """ID"""
+  id: String!
+
+  """회사명"""
+  name: String!
+
+  """회사 코드"""
+  code: String!
+
+  """우편번호"""
+  zip: String
+
+  """주소"""
+  address: String
+
+  """상세 주소"""
+  addressDetail: String
+
+  """사업자 번호"""
+  corporateNumber: String!
+
+  """전화 번호"""
+  phone: String
+
+  """대표자명"""
+  representative: String
+
+  """담당자명"""
+  managerName: String
+
+  """담당자 연락처"""
+  managerPhone: String
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+}
+
+"""기업 코드"""
+type EnterpriseCode {
+  """ID"""
+  id: Int!
+
+  """코드"""
+  code: String!
+
+  """시작일"""
+  startedAt: DateTime!
+
+  """종료일"""
+  endedAt: DateTime!
+}
+
+"""기업/단체 상담"""
+type EnterpriseCounsel {
+  """ID"""
+  id: Int!
+
+  """기업/단체명"""
+  name: String!
+
+  """담당자명"""
+  managerName: String!
+
+  """담당자 연락처"""
+  managerPhone: String!
+
+  """이메일"""
+  email: String!
+
+  """인원"""
+  memberCount: Int!
+
+  """지역"""
+  region: String!
+
+  """문의 내용"""
+  content: String!
+
+  """문의 진행 사항"""
+  memo: String
+
+  """확인 여부"""
+  isConfirm: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+}
+
+"""이벤트"""
+type Event {
+  """ID"""
+  id: Int!
+
+  """제목"""
+  title: String!
+
+  """내용"""
+  content: String!
+
+  """썸네일 이미지 파일명"""
+  thumbnail: String!
+
+  """배터 이미지 파일명"""
+  bannerImage: String
+
+  """생성일"""
+  createdAt: DateTime!
+}
+
+"""FAQ"""
+type Faq {
+  """ID"""
+  id: Int!
+
+  """질문"""
+  question: String!
+
+  """답변"""
+  answer: String!
+
+  """생성일"""
+  createdAt: DateTime!
+}
+
+"""선물 파일"""
+type GiftFile {
+  """ID"""
+  id: Int!
+
+  """상품명"""
+  name: String!
+}
+
+"""상품 고시"""
+type GiftNotification {
+  """ID"""
+  id: Int!
+
+  """제목"""
+  title: String!
+
+  """내용"""
+  content: String!
+}
+
+"""건강 정보"""
+type HealthInfo {
+  """ID"""
+  id: Int!
+
+  """제목"""
+  title: String!
+
+  """내용"""
+  content: String!
+
+  """썸네일 이미지 파일명"""
+  thumbnail: String!
+
+  """상단고정 여부"""
+  isFix: Boolean!
+
+  """조회수"""
+  viewCount: Int!
+
+  """생성일"""
+  createdAt: DateTime!
+}
+
+"""병원"""
+type Hospital {
+  """병원 코드"""
+  code: Float!
+
+  """요양 기관 기호"""
+  ykiho: String
+
+  """병원명"""
+  name: String!
+
+  """우편번호"""
+  zip: String!
+
+  """주소"""
+  address: String!
+
+  """상세 주소"""
+  addressDetail: String!
+
+  """경도"""
+  longitude: Float!
+
+  """위도"""
+  latitude: Float!
+
+  """전화번호"""
+  phone: String!
+
+  """담당자명"""
+  managerName: String!
+
+  """담당자 연락처"""
+  managerPhone: String!
+
+  """제휴 여부"""
+  isPartner: Boolean!
+
+  """제휴 일자"""
+  alliedAt: DateTime
+
+  """수수료(%)"""
+  fee: Int
+
+  """병원 설명"""
+  description: String
+
+  """주차 안내"""
+  park: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """부과세 여부"""
+  isVat: Boolean!
+}
+
+"""병원 redis"""
+type RedisHospital {
+  """병원 코드"""
+  code: Float!
+
+  """병원명"""
+  name: String!
+
+  """우편번호"""
+  zip: String!
+
+  """주소"""
+  address: String!
+
+  """상세 주소"""
+  addressDetail: String!
+
+  """제휴 여부"""
+  isPartner: Boolean!
+
+  """위도"""
+  latitude: Float!
+
+  """경도"""
+  longitude: Float!
+
+  """전화번호"""
+  phone: String!
+}
+
+"""병원 관리자"""
+type HospitalAdmin {
+  """권한"""
+  role: Role!
+
+  """이메일(아이디)"""
+  email: String
+
+  """관리자 이름"""
+  name: String
+
+  """관리자 연락처"""
+  phone: String
+
+  """OTP Secret"""
+  otpSecret: String
+
+  """생성일"""
+  createdAt: DateTime!
+}
+
+"""역할"""
+enum Role {
+  PLATFORM_ADMIN
+  USER
+  HOSPITAL_ADMIN
+  ENTERPRISE_ADMIN
+}
+
+"""병원 이미지"""
+type HospitalImage {
+  """ID"""
+  id: Int!
+
+  """이미지 종류"""
+  kind: HospitalImageKind!
+
+  """파일명"""
+  name: String!
+
+  """생성일"""
+  createdAt: DateTime!
+}
+
+"""병원 이미지 종류"""
+enum HospitalImageKind {
+  THUMBNAIL
+  BANNER
+}
+
+"""병원 진료 시간"""
+type HospitalOfficeHour {
+  """ID"""
+  id: Int!
+
+  """평일 진료 시간"""
+  weekday: String!
+
+  """토요일 진료 시간"""
+  saturday: String!
+
+  """일요일 진료 시간"""
+  sunday: String!
+
+  """공휴일 진료 시간"""
+  holiday: String!
+
+  """점심 시간"""
+  lunchTime: String!
+
+  """휴무"""
+  dayOff: String!
+
+  """야간 진료"""
+  nightClinic: String!
+}
+
+"""병원 예약 불가 일자"""
+type HospitalSchedule {
+  """ID"""
+  id: Int!
+
+  """예약 불가 종류"""
+  kind: HospitalScheduleKind!
+
+  """예약 불가일"""
+  date: DateTime!
+
+  """예약 불가 사유"""
+  content: String
+}
+
+"""예약 불가 종류"""
+enum HospitalScheduleKind {
+  UNABLE
+  SPECIFIC_UNABLE
+}
+
+"""공지사항"""
+type Notice {
+  """ID"""
+  id: Int!
+
+  """제목"""
+  title: String!
+
+  """내용"""
+  content: String!
+
+  """상단고정 여부"""
+  isFix: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+}
+
+"""패키지"""
+type Package {
+  """ID"""
+  id: Int!
+
+  """패키지 종류"""
+  type: PackageType!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 결제방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """패키지 적용 성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+}
+
+"""패키지 종류"""
+enum PackageType {
+  NORMAL
+  BUSINESS
+}
+
+"""결제 방식"""
+enum PackagePaymentType {
+  """사전 결제"""
+  ADVANCE
+
+  """현장 결제"""
+  ONSITE
+
+  """후불 결제"""
+  DEFER
+}
+
+"""성별"""
+enum Gender {
+  MALE
+  FEMALE
+}
+
+"""패키지 추가 검사"""
+type PackageAdd {
+  """ID"""
+  id: Int!
+
+  """검사명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """세부 항목들"""
+  packageToCheckupSmallTypes: [PackageToCheckupSmallType!]!
+}
+
+"""패키지 기본 검사"""
+type PackageBase {
+  """ID"""
+  id: Int!
+
+  """검사명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """세부 항목들"""
+  packageToCheckupSmallTypes: [PackageToCheckupSmallType!]!
+}
+
+"""패키지 선택 검사"""
+type PackageChoice {
+  """ID"""
+  id: Int!
+
+  """검사명"""
+  name: String!
+
+  """선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """세부 항목들"""
+  packageToCheckupSmallTypes: [PackageToCheckupSmallType!]!
+}
+
+"""패키지 검사 - 세부 항목 연결"""
+type PackageToCheckupSmallType {
+  """ID"""
+  id: Int!
+
+  """패키지 검사 종류"""
+  type: PackageCheckupType!
+
+  """추가 검사 가격"""
+  price: String
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """매출 포함 여부"""
+  isSalse: Boolean!
+
+  """검진 소분류"""
+  checkupSmallType: CheckupSmallType!
+}
+
+"""패키지 검사 종류"""
+enum PackageCheckupType {
+  BASE
+  CHOICE
+  ADD
+}
+
+"""제휴 문의 종류"""
+type PartnershipInquiryCategory {
+  """ID"""
+  id: Int!
+
+  """문의 종류 이름"""
+  name: String!
+}
+
+"""결제"""
+type Payment {
+  """결제 번호"""
+  id: Int!
+
+  """결제 금액"""
+  amount: String!
+
+  """결제 고유 번호"""
+  impUid: String!
+
+  """주문 번호"""
+  merchantUid: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """결제 진행 상태"""
+  paymentStatus: PaymentStatus!
+
+  """결제 방법"""
+  packagePaymentType: PackagePaymentType!
+
+  """결제자 프로필"""
+  ownUserId: String!
+}
+
+"""결제 상태"""
+enum PaymentStatus {
+  WAIT
+  SUCCESS
+  FAILURE
+  CANCEL
+}
+
+"""사용자 정보"""
+type PersonalInfo {
+  """ID"""
+  id: Int!
+
+  """이름"""
+  name: String!
+
+  """연락처"""
+  phone: String!
+
+  """생일"""
+  birth: String!
+
+  """성별"""
+  gender: Gender
+
+  """우편번호"""
+  zip: String
+
+  """주소"""
+  address: String
+
+  """상세 주소"""
+  addressDetail: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """기본 지원금"""
+  basicMoney: String
+}
+
+"""플랫폼 관리자"""
+type PlatformAdmin {
+  """권한"""
+  role: Role!
+
+  """이메일(아이디)"""
+  email: String
+
+  """OTP Secret"""
+  otpSecret: String
+
+  """이름"""
+  name: String!
+
+  """연락처"""
+  phone: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """관리자 권한들"""
+  platformAdminRoles: [PlatformAdminRole!]!
+}
+
+"""권한"""
+type PlatformAdminRole {
+  """권한 ID"""
+  id: Int!
+
+  """권한명"""
+  name: String!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime!
+}
+
+"""약관 종류"""
+type PolicyCategory {
+  """ID"""
+  id: Int!
+
+  """종류 이름"""
+  name: String!
+}
+
+"""약관"""
+type Policy {
+  """ID"""
+  id: Int!
+
+  """내용"""
+  content: String!
+
+  """생성일"""
+  createdAt: DateTime!
+}
+
+"""프로모션 정보"""
+type Promotion {
+  """ID"""
+  id: Int!
+
+  """제목"""
+  title: String!
+
+  """내용"""
+  content: String!
+
+  """고정 여부"""
+  isFix: Boolean!
+
+  """썸네일 이미지 파일명"""
+  thumbnail: String!
+
+  """배터 이미지 파일명"""
+  bannerImage: String
+
+  """조회수"""
+  viewCount: Int!
+
+  """시작일"""
+  startedAt: DateTime!
+
+  """종료일"""
+  endedAt: DateTime!
+
+  """생성일"""
+  createdAt: DateTime!
+}
+
+"""추가 예약자"""
+type Reserver {
+  """ID"""
+  id: Int!
+
+  """추가 예약자명"""
+  name: String!
+
+  """생년월일"""
+  birth: String
+
+  """연락처"""
+  phone: String
+
+  """성별"""
+  gender: Gender
+
+  """이메일"""
+  email: String
+
+  """우편번호"""
+  zip: String
+
+  """주소"""
+  address: String
+
+  """상세 주소"""
+  addressDetail: String
+
+  """관계"""
+  relation: String
+
+  """외국인 여부"""
+  isForeigner: Boolean
+
+  """개인정보 수집 및 이용동의 동의 여부"""
+  isAgree: Boolean
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """신청인"""
+  user: User
+
+  """메모"""
+  memo: String
+}
+
+"""리뷰 이미지"""
+type ReviewImage {
+  """ID"""
+  id: Int!
+
+  """파일명"""
+  name: String!
+
+  """생성일"""
+  createdAt: DateTime!
+}
+
+"""회원"""
+type User {
+  """권한"""
+  role: Role!
+
+  """로그인 종류"""
+  kind: LoginKind!
+
+  """아이디(이메일)"""
+  email: String!
+
+  """소셜 로그인 ID"""
+  socialLoginId: String
+
+  """탈퇴일"""
+  deletedAt: DateTime
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime!
+
+  """사용자 정보"""
+  personalInfo: PersonalInfo!
+
+  """탈퇴 사유"""
+  withdrawalCategory: WithdrawalCategory
+}
+
+"""로그인 종류"""
+enum LoginKind {
+  EMAIL
+  NAVER
+  FACEBOOK
+  GOOGLE
+  KAKAO
+  APPLE
+}
+
+"""1:1 문의 종류"""
+type UserInquiryCategory {
+  """ID"""
+  id: Int!
+
+  """문의 종류 이름"""
+  name: String!
+
+  """생성일"""
+  createdAt: DateTime!
+}
+
+"""탈퇴 종류"""
+type WithdrawalCategory {
+  """ID"""
+  id: Int!
+
+  """탈퇴 사유"""
+  reason: String!
+}
+
+"""OTP QRCode 생성 output"""
+type CreateOtpQrCodeOutput {
+  """URL"""
+  url: String!
+
+  """OTP Secret"""
+  otpSecret: String!
+}
+
+"""관리자 목록 조회 (관리자) output"""
+type SeePlatformAdminsByAdminOutput {
+  """관리자들"""
+  platformAdmins: [PlatformAdmin!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""관리자 검증 output"""
+type ValidationPlatformAdminOutput {
+  """URL"""
+  url: String!
+
+  """OTP Secret"""
+  otpSecret: String!
+}
+
+"""회원 목록 조회 (관리자) output"""
+type UsersOnSeeUsersByAdminOutput {
+  """권한"""
+  role: Role!
+
+  """로그인 종류"""
+  kind: LoginKind!
+
+  """아이디(이메일)"""
+  email: String!
+
+  """소셜 로그인 ID"""
+  socialLoginId: String
+
+  """탈퇴일"""
+  deletedAt: DateTime
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime!
+
+  """사용자 정보"""
+  personalInfo: PersonalInfo!
+
+  """탈퇴 사유"""
+  withdrawalCategory: WithdrawalCategory
+
+  """기업회원 유무(true일 경우 기업)"""
+  isEnterprise: Boolean
+
+  """기업명"""
+  enterpriseName: String
+
+  """상담 건수"""
+  counselCount: Int!
+
+  """결제 건수"""
+  paymentCount: Int!
+
+  """추가 예약자들"""
+  reservers: [Reserver!]
+}
+
+"""회원 목록 조회 (관리자) output"""
+type SeeUsersByAdminOutput {
+  """회원들"""
+  users: [UsersOnSeeUsersByAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""내 정보 보기 (회원) output"""
+type SeeMyInfoByUserOutput {
+  """권한"""
+  role: Role!
+
+  """로그인 종류"""
+  kind: LoginKind!
+
+  """아이디(이메일)"""
+  email: String!
+
+  """소셜 로그인 ID"""
+  socialLoginId: String
+
+  """탈퇴일"""
+  deletedAt: DateTime
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime!
+
+  """사용자 정보"""
+  personalInfo: PersonalInfo!
+
+  """탈퇴 사유"""
+  withdrawalCategory: WithdrawalCategory
+
+  """예약 내역 건수"""
+  reservationCount: Int!
+
+  """이용 후기 건수"""
+  reviewCount: Int!
+
+  """추가 예약자 수"""
+  reserverCount: Int!
+
+  """찜한 패키지 개수"""
+  favoriteCount: Int!
+
+  """사용가능 선물 개수"""
+  gifticonCount: Int!
+
+  """유효한 기업 추천 코드"""
+  usableEnterpriseCode: String
+
+  """기업 이름"""
+  enterpriseName: String
+
+  """회사 지원 금액"""
+  basicMoney: String
+}
+
+"""회원 생성 - output"""
+type CreateUserOutput {
+  """회원가입 한 이메일"""
+  email: String!
+
+  """추가 예약자로 등록한 사용자"""
+  parent: String!
+
+  """회원가입 한 이름"""
+  name: String!
+}
+
+"""회원 상세 조회 (관리자) output"""
+type SeeUserDetailByAdminOutput {
+  """권한"""
+  role: Role!
+
+  """로그인 종류"""
+  kind: LoginKind!
+
+  """아이디(이메일)"""
+  email: String!
+
+  """소셜 로그인 ID"""
+  socialLoginId: String
+
+  """탈퇴일"""
+  deletedAt: DateTime
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime!
+
+  """사용자 정보"""
+  personalInfo: PersonalInfo!
+
+  """탈퇴 사유"""
+  withdrawalCategory: WithdrawalCategory
+
+  """기업회원 유무(true일 경우 기업)"""
+  isEnterprise: Boolean
+
+  """기업명"""
+  enterpriseName: String
+
+  """유효한 기업 추천 코드"""
+  validEnterpriseCode: String
+
+  """기업 추천 코드 시작일"""
+  validEnterpriseCodeStartedAt: DateTime
+
+  """기업 추천 코드 종료일"""
+  validEnterpriseCodeEndedAt: DateTime
+}
+
+type SeeUsersStatsByPlatformAdminOutput {
+  """총 회원 수"""
+  totalCount: Int!
+
+  """가입 회원 수"""
+  registerCount: Int!
+
+  """비 회원 수"""
+  unregisterCount: Int!
+
+  """회원 가입한 기업 회원 수"""
+  enterpriseRegisterCount: Int!
+
+  """회원 가입 안 한 기업 회원 수"""
+  enterpriseUnregisterCount: Int!
+}
+
+"""결제  내역 목록 조회 (관리자) output - 병원"""
+type HospitalOnSeePaymentOutput {
+  """ID"""
+  id: Int!
+
+  """패키지 종류"""
+  type: PackageType!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 결제방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """패키지 적용 성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+
+  """병원"""
+  hospital: Hospital!
+
+  """기업들"""
+  enterprises: [Enterprise!]
+}
+
+"""결제 내역 목록 조회 (관리자) output - 회원"""
+type UserOnSeePaymentOutput {
+  """권한"""
+  role: Role!
+
+  """로그인 종류"""
+  kind: LoginKind!
+
+  """아이디(이메일)"""
+  email: String!
+
+  """소셜 로그인 ID"""
+  socialLoginId: String
+
+  """탈퇴일"""
+  deletedAt: DateTime
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime!
+
+  """사용자 정보"""
+  personalInfo: PersonalInfo!
+
+  """탈퇴 사유"""
+  withdrawalCategory: WithdrawalCategory
+}
+
+"""결제 내역 목록 조회 (관리자) output - 패키지"""
+type PackageOnSeePaymentOutput {
+  """ID"""
+  id: Int!
+
+  """상담 종류"""
+  type: CounselType!
+
+  """상담 가능 시간"""
+  counselTime: String
+
+  """검진 1희망 일자"""
+  desiredDate1: DateTime!
+
+  """검진 2희망 일자"""
+  desiredDate2: DateTime!
+
+  """문의 사항"""
+  inquiry: String
+
+  """예약 확정일"""
+  fixedReservationDate: DateTime
+
+  """우편번호"""
+  zip: String
+
+  """주소"""
+  address: String
+
+  """상세 주소"""
+  addressDetail: String
+
+  """패키지 총 가격"""
+  totalPrice: String
+
+  """패키지 기본 + 선택 가격"""
+  baseSelectPrice: String
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 추가 가격"""
+  addPrice: String
+
+  """수수료(%)"""
+  fee: Int
+
+  """결제 수단"""
+  paymentType: PackagePaymentType
+
+  """최신 상담 현황 종류"""
+  latestCounselStatusType: CounselStatusType!
+
+  """국가검진 진행 여부"""
+  isNational: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """결제 내역 목록"""
+  package: HospitalOnSeePaymentOutput!
+
+  """정산 금액"""
+  calculated: String!
+
+  """회원"""
+  user: UserOnSeePaymentOutput
+
+  """결제 상태"""
+  paymentStatus: PaymentStatus!
+
+  """추가 예약자"""
+  reserver: Reserver
+}
+
+"""상담 종류"""
+enum CounselType {
+  SIMPLE
+  SELECT
+}
+
+"""상담 상태"""
+enum CounselStatusType {
+  WAIT
+  ONGOING
+  STAY
+  TRANSFER_COMPLETE
+  HOSPITAL_ONGOING
+  HOSPITAL_STAY
+  CANCEL
+  FIX_RESERVATION
+  CANCEL_RESERVATION
+  CHECKUP_COMPLETE
+}
+
+"""결제 내역 조회 (관리자) output"""
+type SeePaymentByOutput {
+  """결제 목록"""
+  payments: [PackageOnSeePaymentOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""문의 목록 조회 (관리자) output"""
+type UserOnSeeUserInquiriesByAdminOutput {
+  """권한"""
+  role: Role!
+
+  """로그인 종류"""
+  kind: LoginKind!
+
+  """아이디(이메일)"""
+  email: String!
+
+  """소셜 로그인 ID"""
+  socialLoginId: String
+
+  """탈퇴일"""
+  deletedAt: DateTime
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime!
+
+  """사용자 정보"""
+  personalInfo: PersonalInfo!
+
+  """탈퇴 사유"""
+  withdrawalCategory: WithdrawalCategory
+}
+
+"""문의 목록 조회 (관리자) output"""
+type UserInquiriesOnSeeUserInquiriesByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """내용"""
+  content: String!
+
+  """답변"""
+  reply: String
+
+  """답변 날짜"""
+  repliedAt: DateTime
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """문의 종류"""
+  userInquiryCategory: UserInquiryCategory!
+
+  """작성한 회원"""
+  user: UserOnSeeUserInquiriesByAdminOutput!
+}
+
+"""문의 목록 조회 (관리자) output"""
+type SeeUserInquiriesByAdminOutput {
+  """문의들"""
+  userInquiries: [UserInquiriesOnSeeUserInquiriesByAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""문의 목록 조회 (관리자) output"""
+type UserOnSeeAllInquiriesByAdminOutput {
+  """권한"""
+  role: Role!
+
+  """로그인 종류"""
+  kind: LoginKind!
+
+  """아이디(이메일)"""
+  email: String!
+
+  """소셜 로그인 ID"""
+  socialLoginId: String
+
+  """탈퇴일"""
+  deletedAt: DateTime
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime!
+
+  """사용자 정보"""
+  personalInfo: PersonalInfo!
+
+  """탈퇴 사유"""
+  withdrawalCategory: WithdrawalCategory
+}
+
+"""문의 목록 조회 (관리자) output"""
+type UserInquiriesOnSeeAllInquiriesByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """내용"""
+  content: String!
+
+  """답변"""
+  reply: String
+
+  """답변 날짜"""
+  repliedAt: DateTime
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """문의 종류"""
+  userInquiryCategory: UserInquiryCategory!
+
+  """작성한 회원"""
+  user: UserOnSeeAllInquiriesByAdminOutput!
+}
+
+"""문의 목록 조회 (관리자) output"""
+type SeeAllInquiriesByAdminOutput {
+  """문의들"""
+  userInquiries: [UserInquiriesOnSeeAllInquiriesByAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""내 문의 목록 조회 (회원) output"""
+type InquiriesOnSeeMyInquiriesOutput {
+  """ID"""
+  id: Int!
+
+  """내용"""
+  content: String!
+
+  """답변"""
+  reply: String
+
+  """답변 날짜"""
+  repliedAt: DateTime
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """문의 종류"""
+  userInquiryCategory: UserInquiryCategory!
+}
+
+"""내 문의 목록 조회 (회원) output"""
+type SeeMyInquiriesOutput {
+  """문의들"""
+  userInquiries: [InquiriesOnSeeMyInquiriesOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""내 문의 목록 조회 (회원) output"""
+type SeeMyInquiryDetailOutput {
+  """ID"""
+  id: Int!
+
+  """내용"""
+  content: String!
+
+  """답변"""
+  reply: String
+
+  """답변 날짜"""
+  repliedAt: DateTime
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """문의 종류"""
+  userInquiryCategory: UserInquiryCategory!
+}
+
+"""FAQ 목록 조회 (관리자) output"""
+type FaqsOnSeeFaqsByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """질문"""
+  question: String!
+
+  """답변"""
+  answer: String!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """작성한 관리자"""
+  platformAdmin: PlatformAdmin!
+}
+
+"""FAQ 목록 조회 (관리자) output"""
+type SeeFaqsByAdminOutput {
+  """FAQ들"""
+  faqs: [FaqsOnSeeFaqsByAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""FAQ 목록 조회 output"""
+type SeeFaqsOutput {
+  """FAQ들"""
+  faqs: [Faq!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""공지사항 목록 조회 (관리자) output"""
+type NoticesOnSeeNoticesByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """제목"""
+  title: String!
+
+  """내용"""
+  content: String!
+
+  """상단고정 여부"""
+  isFix: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """작성한 관리자"""
+  platformAdmin: PlatformAdmin!
+}
+
+"""공지사항 목록 조회 (관리자) output"""
+type SeeNoticesByAdminOutput {
+  """공지사항들"""
+  notices: [NoticesOnSeeNoticesByAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""공지사항 목록 조회 output"""
+type SeeNoticesOutput {
+  """공지사항들"""
+  notices: [Notice!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""약관 목록 조회 (관리자) output"""
+type PoliciesOnSeePoliciesByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """내용"""
+  content: String!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """약관 종류"""
+  policyCategory: PolicyCategory!
+
+  """작성한 관리자"""
+  platformAdmin: PlatformAdmin
+}
+
+"""약관 목록 조회 (관리자) output"""
+type SeePoliciesByAdminOutput {
+  """약관들"""
+  policies: [PoliciesOnSeePoliciesByAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""약관 종류 조회 output"""
+type SeePolicyCategoriesOutput {
+  """ID"""
+  id: Int!
+
+  """종류 이름"""
+  name: String!
+
+  """약관 위치 배열"""
+  kinds: [String!]
+}
+
+"""병원 목록 조회 (관리자)"""
+type SeeHospitalsByAdminOutput {
+  """병원들"""
+  hospitals: [Hospital!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""병원별 상세 정보 조회 output - 진료 여부"""
+type ClinicTypeOnSeeHospitalInfoOutput {
+  """검진 항목 ID"""
+  id: Int!
+
+  """항목명"""
+  name: String!
+
+  """이미지 파일명"""
+  image: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """진료 여부"""
+  isActive: Boolean!
+}
+
+"""패키지 상세 조회 (회원) output"""
+type ListOnSeeHospitalInfoOutput {
+  """ID"""
+  id: Int!
+
+  """정렬 순서"""
+  index: Int
+
+  """분류명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 세부 항목"""
+  checkupSmallTypes: [CheckupSmallType!]!
+
+  """검진 대분류"""
+  checkupLargeType: CheckupLargeType
+}
+
+"""패키지 상세 조회 (회원) output"""
+type AddListOnSeeHospitalInfoOutput {
+  """ID"""
+  id: Int!
+
+  """정렬 순서"""
+  index: Int
+
+  """분류명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 세부 항목"""
+  checkupSmallTypes: [CheckupSmallType!]!
+
+  """검진 대분류"""
+  checkupLargeType: CheckupLargeType
+
+  """가격"""
+  price: String!
+}
+
+"""상담 상세 조회 (관리자) output - 기본 검사"""
+type DefaultBasePackageOnSeeHospitalInfoOutput {
+  """검사 ID"""
+  id: Int!
+
+  """검진명"""
+  name: String!
+
+  """검진 세부 항목들"""
+  lists: [ListOnSeeHospitalInfoOutput!]!
+}
+
+"""상담 상세 조회 (관리자) output - 선택 검사"""
+type DefaultChoicePackageOnSeeHospitalInfoOutput {
+  """검사 ID"""
+  id: Int!
+
+  """검진명"""
+  name: String!
+
+  """필수 선택 개수"""
+  requiredChoiceCount: Int!
+
+  """검진 세부 항목들"""
+  lists: [ListOnSeeHospitalInfoOutput!]!
+}
+
+"""병원별 상세 정보 조회 output - 패키지"""
+type PackageOnSeeHospitalInfoOutput {
+  """ID"""
+  id: Int!
+
+  """패키지 종류"""
+  type: PackageType!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 결제방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """패키지 적용 성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+
+  """기본 검사들"""
+  bases: [DefaultBasePackageOnSeeHospitalInfoOutput!]!
+
+  """선택 검사들"""
+  choices: [DefaultChoicePackageOnSeeHospitalInfoOutput!]!
+
+  """추가 검사들"""
+  adds: [DefaultBasePackageOnSeeHospitalInfoOutput!]
+
+  """이벤트"""
+  event: Event
+}
+
+"""병원별 상세 정보 조회 output"""
+type SeeHospitalInfoOutput {
+  """병원 코드"""
+  code: Float!
+
+  """요양 기관 기호"""
+  ykiho: String
+
+  """병원명"""
+  name: String!
+
+  """우편번호"""
+  zip: String!
+
+  """주소"""
+  address: String!
+
+  """상세 주소"""
+  addressDetail: String!
+
+  """경도"""
+  longitude: Float!
+
+  """위도"""
+  latitude: Float!
+
+  """전화번호"""
+  phone: String!
+
+  """담당자명"""
+  managerName: String!
+
+  """담당자 연락처"""
+  managerPhone: String!
+
+  """제휴 여부"""
+  isPartner: Boolean!
+
+  """제휴 일자"""
+  alliedAt: DateTime
+
+  """수수료(%)"""
+  fee: Int
+
+  """병원 설명"""
+  description: String
+
+  """주차 안내"""
+  park: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """부과세 여부"""
+  isVat: Boolean!
+
+  """병원 이미지들"""
+  hospitalImages: [HospitalImage!]!
+
+  """진료 시간"""
+  hospitalOfficeHour: HospitalOfficeHour
+
+  """진료 항목들"""
+  clinicTypes: [ClinicTypeOnSeeHospitalInfoOutput!]!
+
+  """의료 장비들"""
+  clinicDevices: [ClinicDevice!]!
+
+  """패키지들"""
+  packages: [PackageOnSeeHospitalInfoOutput!]!
+}
+
+"""병원별 상세 정보 조회 (관리자) output - 진료 여부"""
+type ClinicTypeOnSeeHospitalInfoByAdminOutput {
+  """검진 항목 ID"""
+  id: Int!
+
+  """항목명"""
+  name: String!
+
+  """이미지 파일명"""
+  image: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """진료 여부"""
+  isActive: Boolean!
+}
+
+"""병원별 상세 정보 조회 (관리자) output - 의료 장비"""
+type ClinicDeviceOnSeeHospitalInfoByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """코드"""
+  code: String!
+
+  """장비명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """의료 장비"""
+  isActive: Boolean!
+}
+
+"""패키지 상세 조회 (회원) output"""
+type ListOnSeeHospitalInfoByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """정렬 순서"""
+  index: Int
+
+  """분류명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 세부 항목"""
+  checkupSmallTypes: [CheckupSmallType!]!
+
+  """검진 대분류"""
+  checkupLargeType: CheckupLargeType
+}
+
+"""패키지 상세 조회 (회원) output"""
+type AddListOnSeeHospitalInfoByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """정렬 순서"""
+  index: Int
+
+  """분류명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 세부 항목"""
+  checkupSmallTypes: [CheckupSmallType!]!
+
+  """검진 대분류"""
+  checkupLargeType: CheckupLargeType
+
+  """가격"""
+  price: String!
+}
+
+"""상담 상세 조회 (관리자) output - 기본 검사"""
+type DefaultBasePackageOnSeeHospitalInfoByAdminOutput {
+  """검사 ID"""
+  id: Int!
+
+  """검진명"""
+  name: String!
+
+  """검진 세부 항목들"""
+  lists: [ListOnSeeHospitalInfoByAdminOutput!]!
+}
+
+"""상담 상세 조회 (관리자) output - 선택 검사"""
+type DefaultChoicePackageOnSeeHospitalInfoByAdminOutput {
+  """검사 ID"""
+  id: Int!
+
+  """검진명"""
+  name: String!
+
+  """필수 선택 개수"""
+  requiredChoiceCount: Int!
+
+  """검진 세부 항목들"""
+  lists: [ListOnSeeHospitalInfoByAdminOutput!]!
+}
+
+"""상담 상세 조회 (관리자) output - 추가 검사"""
+type DefaultAddPackageOnSeeHospitalInfoByAdminOutput {
+  """검사 ID"""
+  id: Int!
+
+  """검진명"""
+  name: String!
+
+  """검진 세부 항목들"""
+  lists: [AddListOnSeeHospitalInfoByAdminOutput!]!
+}
+
+"""병원별 상세 정보 조회 (관리자) output - 패키지"""
+type PackageOnSeeHospitalInfoByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """패키지 종류"""
+  type: PackageType!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 결제방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """패키지 적용 성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+
+  """기본 검사들"""
+  bases: [DefaultBasePackageOnSeeHospitalInfoByAdminOutput!]!
+
+  """선택 검사들"""
+  choices: [DefaultChoicePackageOnSeeHospitalInfoByAdminOutput!]!
+
+  """추가 검사들"""
+  adds: [DefaultAddPackageOnSeeHospitalInfoByAdminOutput!]
+}
+
+"""병원별 상세 정보 조회 (관리자) output"""
+type SeeHospitalInfoByAdminOutput {
+  """병원 코드"""
+  code: Float!
+
+  """요양 기관 기호"""
+  ykiho: String
+
+  """병원명"""
+  name: String!
+
+  """우편번호"""
+  zip: String!
+
+  """주소"""
+  address: String!
+
+  """상세 주소"""
+  addressDetail: String!
+
+  """경도"""
+  longitude: Float!
+
+  """위도"""
+  latitude: Float!
+
+  """전화번호"""
+  phone: String!
+
+  """담당자명"""
+  managerName: String!
+
+  """담당자 연락처"""
+  managerPhone: String!
+
+  """제휴 여부"""
+  isPartner: Boolean!
+
+  """제휴 일자"""
+  alliedAt: DateTime
+
+  """수수료(%)"""
+  fee: Int
+
+  """병원 설명"""
+  description: String
+
+  """주차 안내"""
+  park: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """부과세 여부"""
+  isVat: Boolean!
+
+  """병원 이미지들"""
+  hospitalImages: [HospitalImage!]!
+
+  """진료 시간"""
+  hospitalOfficeHour: HospitalOfficeHour
+
+  """진료 항목들"""
+  clinicTypes: [ClinicTypeOnSeeHospitalInfoByAdminOutput!]!
+
+  """의료 장비들"""
+  clinicDevices: [ClinicDeviceOnSeeHospitalInfoByAdminOutput!]!
+
+  """패키지들"""
+  packages: [PackageOnSeeHospitalInfoByAdminOutput!]!
+}
+
+"""병원명 목록 조회 - 병원"""
+type HospitalOnSeeHospitalNamesOutput {
+  """병원들"""
+  code: Int!
+
+  """병원명"""
+  name: String!
+
+  """우편 번호"""
+  zip: String!
+
+  """주소"""
+  address: String!
+
+  """상세 주소"""
+  addressDetail: String!
+
+  """위도"""
+  latitude: Float!
+
+  """경도"""
+  longitude: Float!
+}
+
+"""병원명 목록 조회"""
+type SeeHospitalNamesOutput {
+  """병원들"""
+  hospitals: [HospitalOnSeeHospitalNamesOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""특정 기업별 병원 목록 조회 (기업 관리자) output"""
+type SeeEnterpriseHospitalsOutput {
+  """병원들"""
+  hospitals: [Hospital!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""병원 수수료 변경 이력 조회 (관리자) - 수수료 변경 이력"""
+type FeeChangeLogOnSeeHospitalFeeChangeLogsByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """이전 수수료"""
+  oldFee: Float!
+
+  """새로운 수수료"""
+  newFee: Float!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """관리자"""
+  platformAdmin: PlatformAdmin!
+}
+
+"""병원 수수료 변경 이력 조회 (관리자)"""
+type SeeHospitalFeeChangeLogsByAdminOutput {
+  """병원 수수료 변경 이력들"""
+  hospitalFeeChangeLogs: [FeeChangeLogOnSeeHospitalFeeChangeLogsByAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""시도 목록 조회 output"""
+type SeeSiDosOutput {
+  """시도 코드"""
+  siDoCd: Int!
+
+  """시도 이름"""
+  siDoNm: String!
+
+  """병원 수"""
+  hospitalCount: Int
+}
+
+"""제휴문의 목록 조회 (관리자) output"""
+type PartnershipInquiriesOnSeePartnershipInquiriesByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """기업/단체명"""
+  groupName: String!
+
+  """기업 근로자수"""
+  empNum: Float
+
+  """사업장 소재지"""
+  groupAddress: String
+
+  """담당자명"""
+  managerName: String!
+
+  """이메일"""
+  email: String!
+
+  """연락처"""
+  phone: String!
+
+  """문의 내용"""
+  content: String!
+
+  """문의 진행 사항"""
+  memo: String
+
+  """확인 여부"""
+  isConfirm: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """제휴문의 카테고리"""
+  partnershipInquiryCategory: PartnershipInquiryCategory!
+}
+
+"""제휴문의 목록 조회 (관리자) output"""
+type SeePartnershipInquiriesByAdminOutput {
+  """제휴문의들"""
+  partnershipInquiries: [PartnershipInquiriesOnSeePartnershipInquiriesByAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""건강 정보 조회 (사용자) output"""
+type SeeHealthInfosByUserOutput {
+  """건강 정보들"""
+  healthInfos: [HealthInfo!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""건강 정보 조회 (관리자) output"""
+type HealthInfosOnSeeHealthInfosByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """제목"""
+  title: String!
+
+  """내용"""
+  content: String!
+
+  """썸네일 이미지 파일명"""
+  thumbnail: String!
+
+  """상단고정 여부"""
+  isFix: Boolean!
+
+  """조회수"""
+  viewCount: Int!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """관리자"""
+  platformAdmin: PlatformAdmin!
+}
+
+"""건강 정보 조회 (관리자) output"""
+type SeeHealthInfosByAdminOutput {
+  """건강 정보들"""
+  healthInfos: [HealthInfosOnSeeHealthInfosByAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""병원별 진료 항목 조회 output"""
+type SeeHospitalClinicTypesOutput {
+  """검진 항목 ID"""
+  id: Int!
+
+  """항목명"""
+  name: String!
+
+  """이미지 파일명"""
+  image: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """진료 여부"""
+  isActive: Boolean!
+}
+
+"""특정 기업의 패키지 목록 조회 output"""
+type SeeEnterprisePackagesOutput {
+  """ID"""
+  id: Int!
+
+  """패키지 종류"""
+  type: PackageType!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 결제방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """패키지 적용 성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+
+  """병원"""
+  hospital: Hospital!
+}
+
+"""특정 병원의 패키지 목록 조회 output - 패키지"""
+type PackageOnSeeHospitalPackagesOutput {
+  """ID"""
+  id: Int!
+
+  """패키지 종류"""
+  type: PackageType!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 결제방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """패키지 적용 성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+
+  """기업들"""
+  enterprises: [Enterprise!]
+
+  """패키지 기본 검사 개수"""
+  packageBaseCount: Int!
+
+  """패키지 선택 검사 제한 개수"""
+  packageChoiceCount: Int!
+
+  """패키지 썸네일 이미지"""
+  thumbnail: String
+}
+
+"""특정 병원의 패키지 목록 조회 output"""
+type SeeHospitalPackagesOutput {
+  """패키지들"""
+  packages: [PackageOnSeeHospitalPackagesOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""패키지 상세 조회 (회원) output"""
+type ListOnSeePackageDetailByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """정렬 순서"""
+  index: Int
+
+  """분류명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 세부 항목"""
+  checkupSmallTypes: [CheckupSmallType!]!
+
+  """검진 대분류"""
+  checkupLargeType: CheckupLargeType
+}
+
+"""패키지 상세 조회 (회원) output"""
+type CheckupSmallTypeOnSeePackageDetailByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """분류명"""
+  name: String!
+
+  """설명"""
+  description: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 중분류"""
+  checkupMediumType: CheckupMediumType!
+
+  """가격"""
+  price: String!
+
+  """매출 포함 여부"""
+  isSales: Boolean!
+}
+
+"""패키지 상세 조회 (회원) output"""
+type AddListOnSeePackageDetailByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """정렬 순서"""
+  index: Int
+
+  """분류명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 세부 항목"""
+  checkupSmallTypes: [CheckupSmallTypeOnSeePackageDetailByAdminOutput!]!
+
+  """검진 대분류"""
+  checkupLargeType: CheckupLargeType
+}
+
+"""상담 상세 조회 (관리자) output - 기본 검사"""
+type DefaultBasePackageOnSeePackageDetailByAdminOutput {
+  """검사 ID"""
+  id: Int!
+
+  """검진명"""
+  name: String!
+
+  """검진 세부 항목들"""
+  lists: [ListOnSeePackageDetailByAdminOutput!]!
+}
+
+"""상담 상세 조회 (관리자) output - 선택 검사"""
+type DefaultChoicePackageOnSeePackageDetailByAdminOutput {
+  """검사 ID"""
+  id: Int!
+
+  """검진명"""
+  name: String!
+
+  """필수 선택 개수"""
+  requiredChoiceCount: Int!
+
+  """검진 세부 항목들"""
+  lists: [ListOnSeePackageDetailByAdminOutput!]!
+}
+
+"""상담 상세 조회 (관리자) output - 추가 검사"""
+type DefaultAddPackageOnSeePackageDetailByAdminOutput {
+  """검사 ID"""
+  id: Int!
+
+  """검진명"""
+  name: String!
+
+  """검진 세부 항목들"""
+  lists: [AddListOnSeePackageDetailByAdminOutput!]!
+}
+
+"""패키지 상세 조회 (관리자) output"""
+type SeePackageDetailByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """패키지 종류"""
+  type: PackageType!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 결제방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """패키지 적용 성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+
+  """병원"""
+  hospital: Hospital!
+
+  """기본 검사들"""
+  bases: [DefaultBasePackageOnSeePackageDetailByAdminOutput!]!
+
+  """선택 검사들"""
+  choices: [DefaultChoicePackageOnSeePackageDetailByAdminOutput!]!
+
+  """추가 검사들"""
+  adds: [DefaultAddPackageOnSeePackageDetailByAdminOutput!]
+
+  """기업들"""
+  enterprises: [Enterprise!]
+}
+
+"""패키지 상세 조회 (회원) output"""
+type ListOnSeePackageDetailByUserOutput {
+  """ID"""
+  id: Int!
+
+  """정렬 순서"""
+  index: Int
+
+  """분류명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 세부 항목"""
+  checkupSmallTypes: [CheckupSmallType!]!
+
+  """검진 대분류"""
+  checkupLargeType: CheckupLargeType
+}
+
+"""패키지 상세 조회 (회원) output"""
+type CheckupSmallTypeOnSeePackageDetailByUserOutput {
+  """ID"""
+  id: Int!
+
+  """분류명"""
+  name: String!
+
+  """설명"""
+  description: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 중분류"""
+  checkupMediumType: CheckupMediumType!
+
+  """가격"""
+  price: String!
+}
+
+"""패키지 상세 조회 (회원) output"""
+type AddListOnSeePackageDetailByUserOutput {
+  """ID"""
+  id: Int!
+
+  """정렬 순서"""
+  index: Int
+
+  """분류명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 세부 항목"""
+  checkupSmallTypes: [CheckupSmallTypeOnSeePackageDetailByUserOutput!]!
+
+  """검진 대분류"""
+  checkupLargeType: CheckupLargeType
+}
+
+"""상담 상세 조회 (관리자) output - 기본 검사"""
+type DefaultBasePackageOnSeePackageDetailByUserOutput {
+  """검사 ID"""
+  id: Int!
+
+  """검진명"""
+  name: String!
+
+  """검진 세부 항목들"""
+  lists: [ListOnSeePackageDetailByUserOutput!]!
+}
+
+"""상담 상세 조회 (관리자) output - 선택 검사"""
+type DefaultChoicePackageOnSeePackageDetailByUserOutput {
+  """검사 ID"""
+  id: Int!
+
+  """검진명"""
+  name: String!
+
+  """필수 선택 개수"""
+  requiredChoiceCount: Int!
+
+  """검진 세부 항목들"""
+  lists: [ListOnSeePackageDetailByUserOutput!]!
+}
+
+"""상담 상세 조회 (관리자) output - 추가 검사"""
+type DefaultAddPackageOnSeePackageDetailByUserOutput {
+  """검사 ID"""
+  id: Int!
+
+  """검진명"""
+  name: String!
+
+  """검진 세부 항목들"""
+  lists: [AddListOnSeePackageDetailByUserOutput!]!
+}
+
+"""패키지 상세 조회 (회원) output """
+type HospitalOnSeePackageDetailByUserOutput {
+  """병원 코드"""
+  code: Float!
+
+  """요양 기관 기호"""
+  ykiho: String
+
+  """병원명"""
+  name: String!
+
+  """우편번호"""
+  zip: String!
+
+  """주소"""
+  address: String!
+
+  """상세 주소"""
+  addressDetail: String!
+
+  """경도"""
+  longitude: Float!
+
+  """위도"""
+  latitude: Float!
+
+  """전화번호"""
+  phone: String!
+
+  """담당자명"""
+  managerName: String!
+
+  """담당자 연락처"""
+  managerPhone: String!
+
+  """제휴 여부"""
+  isPartner: Boolean!
+
+  """제휴 일자"""
+  alliedAt: DateTime
+
+  """수수료(%)"""
+  fee: Int
+
+  """병원 설명"""
+  description: String
+
+  """주차 안내"""
+  park: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """부과세 여부"""
+  isVat: Boolean!
+
+  """병원 이미지들"""
+  hospitalImages: [HospitalImage!]!
+}
+
+"""패키지 상세 조회 (회원) output"""
+type SeePackageDetailByUserOutput {
+  """ID"""
+  id: Int!
+
+  """패키지 종류"""
+  type: PackageType!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 결제방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """패키지 적용 성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+
+  """병원"""
+  hospital: HospitalOnSeePackageDetailByUserOutput!
+
+  """기본 검사들"""
+  bases: [DefaultBasePackageOnSeePackageDetailByUserOutput!]!
+
+  """선택 검사들"""
+  choices: [DefaultChoicePackageOnSeePackageDetailByUserOutput!]!
+
+  """추가 검사들"""
+  adds: [DefaultAddPackageOnSeePackageDetailByUserOutput!]
+  distance: Float
+}
+
+"""패키지 목록 조회 (관리자) output"""
+type PackageOnSeePackagesByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """패키지 종류"""
+  type: PackageType!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 결제방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """패키지 적용 성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+
+  """병원"""
+  hospital: Hospital!
+}
+
+"""패키지 목록 조회 (관리자) output"""
+type SeePackagesByAdminOutput {
+  """패키지들"""
+  packages: [PackageOnSeePackagesByAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""패키지 목록 조회 (사용자) - 패키지"""
+type PackageOnSeePackagesByUserOutput {
+  """패키지 ID"""
+  id: Float!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 타입"""
+  type: PackageType!
+
+  """병원 코드"""
+  hospitalCode: Int!
+
+  """병원명"""
+  hospitalName: String!
+
+  """우편번호"""
+  zip: String!
+
+  """주소"""
+  address: String!
+
+  """상세 주소"""
+  addressDetail: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """성별"""
+  gender: Gender
+
+  """위도"""
+  latitude: Float!
+
+  """경도"""
+  longitude: Float!
+
+  """기본 검사 개수"""
+  packageBaseCount: Int!
+
+  """선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """썸네일 이미지 파일명"""
+  thumbnail: String
+
+  """기업 ID 목록"""
+  enterprises: String
+
+  """패키지 결제 타입"""
+  paymentType: PackagePaymentType!
+
+  """거리 (km)"""
+  distance: Float!
+
+  """찜 여부"""
+  isFavorite: Boolean!
+  viewCount: Float!
+}
+
+"""병원별 패키지 목록 조회(사용자)"""
+type hospitalOnSeePackagesByUserOutput {
+  """병원 코드"""
+  code: Int!
+
+  """병원 이름"""
+  name: String!
+
+  """병원 주소"""
+  address: String!
+
+  """거리"""
+  distance: Float!
+
+  """병원 상세 주소"""
+  addressDetail: String!
+
+  """병원 썸네일"""
+  thumbnail: String!
+
+  """여성 진료수"""
+  femaleCount: Int!
+
+  """남성 진료수"""
+  maleCount: Int!
+
+  """종합 진료수"""
+  neutralCount: Int!
+
+  """전체 진료수"""
+  allCount: Int!
+}
+
+"""패키지 목록 조회 (사용자)"""
+type SeePackagesByUserOutput {
+  """패키지들"""
+  packages: [PackageOnSeePackagesByUserOutput!]
+
+  """병원 목록 조회 (사용자)"""
+  hospitals: [hospitalOnSeePackagesByUserOutput!]
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""특정 병원의 패키지 상세"""
+type ComparePackageOutput {
+  """패키지 id"""
+  id: Int!
+
+  """일반/기업 여부"""
+  type: PackageType!
+
+  """패키지 이름"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """패키지 가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """결제 방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+
+  """거리"""
+  distance: Float!
+
+  """병원 이름"""
+  hospitalName: String!
+
+  """기본 패키지"""
+  packageBases: [PackageBase!]
+
+  """선택 패키지"""
+  packageChoices: [PackageChoice!]
+}
+
+"""병원별 의료 장비 목록 조회 output"""
+type SeeHospitalClinicDevicesOutput {
+  """ID"""
+  id: Int!
+
+  """코드"""
+  code: String!
+
+  """장비명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """진료 여부"""
+  isActive: Boolean!
+}
+
+"""병원 스케쥴 조회 output"""
+type SeeHospitalScheduleOutput {
+  """병원 스케쥴(예약 불가일)"""
+  hospitalSchedules: [HospitalScheduleOnSeeHospitalScheduleOutput!]!
+
+  """토요일"""
+  saturday: String
+
+  """일요일"""
+  sunday: String
+
+  """공휴일"""
+  holiday: String
+}
+
+"""병원 스케쥴 조회 output - 병원 스케쥴"""
+type HospitalScheduleOnSeeHospitalScheduleOutput {
+  """ID"""
+  id: Int!
+
+  """예약 불가 종류"""
+  kind: HospitalScheduleKind!
+
+  """예약 불가일"""
+  date: DateTime!
+
+  """예약 불가 사유"""
+  content: String
+
+  """공휴일 여부"""
+  isHoliday: Boolean!
+}
+
+"""예약 확정 내역 조회 (사용자) output"""
+type UserOnSeeCounselsByUserOutput {
+  """권한"""
+  role: Role!
+
+  """로그인 종류"""
+  kind: LoginKind!
+
+  """아이디(이메일)"""
+  email: String!
+
+  """소셜 로그인 ID"""
+  socialLoginId: String
+
+  """탈퇴일"""
+  deletedAt: DateTime
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime!
+
+  """사용자 정보"""
+  personalInfo: PersonalInfo!
+
+  """탈퇴 사유"""
+  withdrawalCategory: WithdrawalCategory
+}
+
+"""예약 확정 내역 조회 (사용자) output - 기본/선택 검사"""
+type ListOnSeeCounselsByUserOutput {
+  """ID"""
+  id: Int!
+
+  """정렬 순서"""
+  index: Int
+
+  """분류명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 세부 항목"""
+  checkupSmallTypes: [CheckupSmallType!]!
+
+  """검진 대분류"""
+  checkupLargeType: CheckupLargeType
+}
+
+"""예약 확정 내역 조회 (사용자) output - 기본/선택 검사"""
+type PackageClassOnSeeCounselsByUserOutput {
+  """검사 ID"""
+  id: Int!
+
+  """검진명"""
+  name: String!
+
+  """검진 세부 항목들"""
+  lists: [ListOnSeeCounselsByUserOutput!]!
+}
+
+"""예약 확정 내역 조회 (사용자) output - 추가 검사"""
+type CheckupSmallTypeOnSeeCounselsByUserOutput {
+  """ID"""
+  id: Int!
+
+  """분류명"""
+  name: String!
+
+  """설명"""
+  description: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 중분류"""
+  checkupMediumType: CheckupMediumType!
+
+  """가격"""
+  price: String!
+}
+
+"""예약 확정 내역 조회 (사용자) output - 기본/선택 검사"""
+type AddListOnSeeCounselsByUserOutput {
+  """ID"""
+  id: Int!
+
+  """정렬 순서"""
+  index: Int
+
+  """분류명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 세부 항목"""
+  checkupSmallTypes: [CheckupSmallTypeOnSeeCounselsByUserOutput!]!
+
+  """검진 대분류"""
+  checkupLargeType: CheckupLargeType
+}
+
+"""예약 확정 내역 조회 (사용자) output - 기본/선택 검사"""
+type PackageAddOnSeeCounselsByUserOutput {
+  """검사 ID"""
+  id: Int!
+
+  """검사명"""
+  name: String!
+
+  """검진 세부 항목들"""
+  lists: [AddListOnSeeCounselsByUserOutput!]!
+}
+
+"""예약 확정 내역 조회 (사용자) output - 패키지"""
+type PackageOnSeeCounselsByUsersOutput {
+  """ID"""
+  id: Int!
+
+  """패키지 종류"""
+  type: PackageType!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 결제방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """패키지 적용 성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+
+  """병원"""
+  hospital: Hospital!
+}
+
+"""예약 확정 내역 조회 (사용자) output"""
+type CounselOnSeeCounselsByUserOutput {
+  """ID"""
+  id: Int!
+
+  """상담 종류"""
+  type: CounselType!
+
+  """상담 가능 시간"""
+  counselTime: String
+
+  """검진 1희망 일자"""
+  desiredDate1: DateTime!
+
+  """검진 2희망 일자"""
+  desiredDate2: DateTime!
+
+  """문의 사항"""
+  inquiry: String
+
+  """예약 확정일"""
+  fixedReservationDate: DateTime
+
+  """우편번호"""
+  zip: String
+
+  """주소"""
+  address: String
+
+  """상세 주소"""
+  addressDetail: String
+
+  """패키지 총 가격"""
+  totalPrice: String
+
+  """패키지 기본 + 선택 가격"""
+  baseSelectPrice: String
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 추가 가격"""
+  addPrice: String
+
+  """수수료(%)"""
+  fee: Int
+
+  """결제 수단"""
+  paymentType: PackagePaymentType
+
+  """최신 상담 현황 종류"""
+  latestCounselStatusType: CounselStatusType!
+
+  """국가검진 진행 여부"""
+  isNational: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """사용자"""
+  user: UserOnSeeCounselsByUserOutput
+
+  """추가 예약자"""
+  reserver: Reserver
+
+  """예약한 패키지"""
+  package: PackageOnSeeCounselsByUsersOutput
+
+  """예약한 패키지 기본 검사들"""
+  bases: [PackageClassOnSeeCounselsByUserOutput!]
+
+  """예약한 패키지 선택 검사들"""
+  choices: [PackageClassOnSeeCounselsByUserOutput!]
+
+  """예약한 패키지 추가 검사들"""
+  adds: [PackageAddOnSeeCounselsByUserOutput!]
+}
+
+"""예약 확정 내역 조회 (사용자) output"""
+type SeeCounselsByUserOutput {
+  """상담들"""
+  counsels: [CounselOnSeeCounselsByUserOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""상담 내역 조회 (관리자) output - 회원"""
+type UserOnSeeCounselsOutput {
+  """권한"""
+  role: Role!
+
+  """로그인 종류"""
+  kind: LoginKind!
+
+  """아이디(이메일)"""
+  email: String!
+
+  """소셜 로그인 ID"""
+  socialLoginId: String
+
+  """탈퇴일"""
+  deletedAt: DateTime
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime!
+
+  """사용자 정보"""
+  personalInfo: PersonalInfo!
+
+  """탈퇴 사유"""
+  withdrawalCategory: WithdrawalCategory
+
+  """삭제 여부"""
+  isDelete: Boolean!
+}
+
+"""상담 내역 조회 (관리자) output - 비회원"""
+type ReserverOnSeeCounselsOutput {
+  """ID"""
+  id: Int!
+
+  """추가 예약자명"""
+  name: String!
+
+  """생년월일"""
+  birth: String
+
+  """연락처"""
+  phone: String
+
+  """성별"""
+  gender: Gender
+
+  """이메일"""
+  email: String
+
+  """우편번호"""
+  zip: String
+
+  """주소"""
+  address: String
+
+  """상세 주소"""
+  addressDetail: String
+
+  """관계"""
+  relation: String
+
+  """외국인 여부"""
+  isForeigner: Boolean
+
+  """개인정보 수집 및 이용동의 동의 여부"""
+  isAgree: Boolean
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """신청인"""
+  user: User
+
+  """메모"""
+  memo: String
+
+  """삭제 여부"""
+  isDelete: Boolean!
+}
+
+"""상담 내역 조회 (관리자) output - 상담 현황"""
+type PackageOnSeeCounselsOutput {
+  """ID"""
+  id: Int!
+
+  """패키지 종류"""
+  type: PackageType!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 결제방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """패키지 적용 성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+
+  """병원"""
+  hospital: Hospital!
+}
+
+"""상담 내역 조회 (관리자) output - 상담 현황"""
+type CounselStatusOnSeeCounselsOutput {
+  """상담 현황 ID"""
+  id: Int!
+
+  """상담 종류"""
+  type: CounselStatusType!
+
+  """스케쥴러 변경여부"""
+  isAuto: Boolean!
+
+  """상담 내용"""
+  content: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime!
+
+  """플랫폼 관리자"""
+  platformAdmin: PlatformAdmin
+
+  """병원 관리자"""
+  hospitalAdmin: HospitalAdmin
+}
+
+"""상담 내역 조회 (관리자) output - 상담"""
+type CounselOnSeeCounselsOutput {
+  """ID"""
+  id: Int!
+
+  """상담 종류"""
+  type: CounselType!
+
+  """상담 가능 시간"""
+  counselTime: String
+
+  """검진 1희망 일자"""
+  desiredDate1: DateTime!
+
+  """검진 2희망 일자"""
+  desiredDate2: DateTime!
+
+  """문의 사항"""
+  inquiry: String
+
+  """예약 확정일"""
+  fixedReservationDate: DateTime
+
+  """우편번호"""
+  zip: String
+
+  """주소"""
+  address: String
+
+  """상세 주소"""
+  addressDetail: String
+
+  """패키지 총 가격"""
+  totalPrice: String
+
+  """패키지 기본 + 선택 가격"""
+  baseSelectPrice: String
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 추가 가격"""
+  addPrice: String
+
+  """수수료(%)"""
+  fee: Int
+
+  """결제 수단"""
+  paymentType: PackagePaymentType
+
+  """최신 상담 현황 종류"""
+  latestCounselStatusType: CounselStatusType!
+
+  """국가검진 진행 여부"""
+  isNational: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """회원"""
+  user: UserOnSeeCounselsOutput
+
+  """추가 예약자"""
+  reserver: ReserverOnSeeCounselsOutput
+
+  """플랫폼 관리자"""
+  platformAdmin: PlatformAdmin
+
+  """패키지"""
+  package: PackageOnSeeCounselsOutput
+
+  """상담 현황"""
+  counselStatus: [CounselStatusOnSeeCounselsOutput!]!
+}
+
+"""상담 내역 조회 (관리자) output"""
+type SeeCounselsOutput {
+  """상담들"""
+  counsels: [CounselOnSeeCounselsOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""상담 상세 조회 (관리자) output - 회원"""
+type UserOnSeeCounselDetailOutput {
+  """권한"""
+  role: Role!
+
+  """로그인 종류"""
+  kind: LoginKind!
+
+  """아이디(이메일)"""
+  email: String!
+
+  """소셜 로그인 ID"""
+  socialLoginId: String
+
+  """탈퇴일"""
+  deletedAt: DateTime
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime!
+
+  """사용자 정보"""
+  personalInfo: PersonalInfo!
+
+  """탈퇴 사유"""
+  withdrawalCategory: WithdrawalCategory
+
+  """삭제 여부"""
+  isDelete: Boolean!
+}
+
+"""상담 상세 조회 (관리자) output - 병원"""
+type HospitalOnSeeCounselDetailOutput {
+  """병원 코드"""
+  code: Float!
+
+  """요양 기관 기호"""
+  ykiho: String
+
+  """병원명"""
+  name: String!
+
+  """우편번호"""
+  zip: String!
+
+  """주소"""
+  address: String!
+
+  """상세 주소"""
+  addressDetail: String!
+
+  """경도"""
+  longitude: Float!
+
+  """위도"""
+  latitude: Float!
+
+  """전화번호"""
+  phone: String!
+
+  """담당자명"""
+  managerName: String!
+
+  """담당자 연락처"""
+  managerPhone: String!
+
+  """제휴 여부"""
+  isPartner: Boolean!
+
+  """제휴 일자"""
+  alliedAt: DateTime
+
+  """수수료(%)"""
+  fee: Int
+
+  """병원 설명"""
+  description: String
+
+  """주차 안내"""
+  park: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """부과세 여부"""
+  isVat: Boolean!
+
+  """병원 스케쥴들"""
+  hospitalSchedules: [HospitalSchedule!]
+}
+
+"""상담 상세 조회 (관리자) output - 패키지"""
+type PackageOnSeeCounselDetailOutput {
+  """ID"""
+  id: Int!
+
+  """패키지 종류"""
+  type: PackageType!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 결제방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """패키지 적용 성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+
+  """기업들"""
+  enterprises: [Enterprise!]
+
+  """병원"""
+  hospital: HospitalOnSeeCounselDetailOutput!
+
+  """패키지 선택 검사들"""
+  packageChoices: [PackageChoice!]
+
+  """패키지 추가 검사들"""
+  packageAdds: [PackageAdd!]
+}
+
+"""상담 상세 조회 (관리자) output - 상담 현황"""
+type CounselStatusOnSeeCounselDetailOutput {
+  """상담 현황 ID"""
+  id: Int!
+
+  """상담 종류"""
+  type: CounselStatusType!
+
+  """스케쥴러 변경여부"""
+  isAuto: Boolean!
+
+  """상담 내용"""
+  content: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime!
+
+  """플랫폼 관리자"""
+  platformAdmin: PlatformAdmin
+
+  """병원 관리자"""
+  hospitalAdmin: HospitalAdmin
+}
+
+"""상담 상세 조회 (관리자) output - 기본/선택 검사"""
+type ListOnSeeCounselDetailOutput {
+  """ID"""
+  id: Int!
+
+  """정렬 순서"""
+  index: Int
+
+  """분류명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 세부 항목"""
+  checkupSmallTypes: [CheckupSmallType!]!
+
+  """검진 대분류"""
+  checkupLargeType: CheckupLargeType
+}
+
+"""상담 상세 조회 (관리자) output - 기본/선택 검사"""
+type DefaultPackageOnSeeCounselDetailOutput {
+  """검사 ID"""
+  id: Int!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진명"""
+  name: String!
+
+  """검진 세부 항목들"""
+  lists: [ListOnSeeCounselDetailOutput!]!
+}
+
+"""상담 상세 조회 (관리자) output - 추가 검사"""
+type CheckupSmallTypeOnSeeCounselDetailOutput {
+  """ID"""
+  id: Int!
+
+  """분류명"""
+  name: String!
+
+  """설명"""
+  description: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 중분류"""
+  checkupMediumType: CheckupMediumType!
+
+  """가격"""
+  price: String!
+}
+
+"""상담 상세 조회 (관리자) output - 기본/선택 검사"""
+type AddListOnSeeCounselDetailOutput {
+  """ID"""
+  id: Int!
+
+  """정렬 순서"""
+  index: Int
+
+  """분류명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 세부 항목"""
+  checkupSmallTypes: [CheckupSmallTypeOnSeeCounselDetailOutput!]!
+
+  """검진 대분류"""
+  checkupLargeType: CheckupLargeType
+}
+
+"""상담 상세 조회 (관리자) output - 기본/선택 검사"""
+type DefaultPackageAddOnSeeCounselDetailOutput {
+  """검사 ID"""
+  id: Int!
+
+  """검진명"""
+  name: String!
+
+  """검진 세부 항목들"""
+  lists: [AddListOnSeeCounselDetailOutput!]!
+}
+
+"""이벤트 패키지"""
+type EventPackageOnSeeCounselDetailByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """패키지 종류"""
+  type: PackageType!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 결제방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """패키지 적용 성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+
+  """병원"""
+  hospital: Hospital!
+}
+
+"""상담 상세 조회 (관리자) output - 이벤트"""
+type EventOnSeeCounselDetailByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """제목"""
+  title: String!
+
+  """내용"""
+  content: String!
+
+  """썸네일 이미지 파일명"""
+  thumbnail: String!
+
+  """배터 이미지 파일명"""
+  bannerImage: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """패키지들"""
+  packages: [EventPackageOnSeeCounselDetailByAdminOutput!]!
+}
+
+"""상담 상세 조회 (관리자) output - 추가 예약자"""
+type ReserverOnSeeCounselDetailByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """추가 예약자명"""
+  name: String!
+
+  """생년월일"""
+  birth: String
+
+  """연락처"""
+  phone: String
+
+  """성별"""
+  gender: Gender
+
+  """이메일"""
+  email: String
+
+  """우편번호"""
+  zip: String
+
+  """주소"""
+  address: String
+
+  """상세 주소"""
+  addressDetail: String
+
+  """관계"""
+  relation: String
+
+  """외국인 여부"""
+  isForeigner: Boolean
+
+  """개인정보 수집 및 이용동의 동의 여부"""
+  isAgree: Boolean
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """회원"""
+  user: UserOnSeeCounselDetailOutput
+
+  """메모"""
+  memo: String
+
+  """삭제 여부"""
+  isDelete: Boolean!
+}
+
+"""상담 상세 조회 (관리자) output"""
+type SeeCounselDetailOutput {
+  """ID"""
+  id: Int!
+
+  """상담 종류"""
+  type: CounselType!
+
+  """상담 가능 시간"""
+  counselTime: String
+
+  """검진 1희망 일자"""
+  desiredDate1: DateTime!
+
+  """검진 2희망 일자"""
+  desiredDate2: DateTime!
+
+  """문의 사항"""
+  inquiry: String
+
+  """예약 확정일"""
+  fixedReservationDate: DateTime
+
+  """우편번호"""
+  zip: String
+
+  """주소"""
+  address: String
+
+  """상세 주소"""
+  addressDetail: String
+
+  """패키지 총 가격"""
+  totalPrice: String
+
+  """패키지 기본 + 선택 가격"""
+  baseSelectPrice: String
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 추가 가격"""
+  addPrice: String
+
+  """수수료(%)"""
+  fee: Int
+
+  """결제 수단"""
+  paymentType: PackagePaymentType
+
+  """최신 상담 현황 종류"""
+  latestCounselStatusType: CounselStatusType!
+
+  """국가검진 진행 여부"""
+  isNational: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """회원"""
+  user: UserOnSeeCounselDetailOutput
+
+  """추가 예약자"""
+  reserver: ReserverOnSeeCounselDetailByAdminOutput
+
+  """추가한 관리자"""
+  platformAdmin: PlatformAdmin
+
+  """패키지"""
+  package: PackageOnSeeCounselDetailOutput
+
+  """예약한 패키지 기본 검사들"""
+  packageBases: [DefaultPackageOnSeeCounselDetailOutput!]
+
+  """예약한 패키지 선택 검사들"""
+  packageChoices: [DefaultPackageOnSeeCounselDetailOutput!]
+
+  """예약한 패키지 추가 검사들"""
+  packageAdds: [DefaultPackageAddOnSeeCounselDetailOutput!]
+
+  """상담 현황"""
+  counselStatus: [CounselStatusOnSeeCounselDetailOutput!]!
+
+  """선택한 이벤트"""
+  event: EventOnSeeCounselDetailByAdminOutput
+}
+
+"""상담 상세 조회 (관리자) output - 회원"""
+type UserOnSeeCounselDetailByUserOutput {
+  """권한"""
+  role: Role!
+
+  """로그인 종류"""
+  kind: LoginKind!
+
+  """아이디(이메일)"""
+  email: String!
+
+  """소셜 로그인 ID"""
+  socialLoginId: String
+
+  """탈퇴일"""
+  deletedAt: DateTime
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime!
+
+  """사용자 정보"""
+  personalInfo: PersonalInfo!
+
+  """탈퇴 사유"""
+  withdrawalCategory: WithdrawalCategory
+}
+
+"""상담 상세 조회 (관리자) output - 패키지"""
+type PackageOnSeeCounselDetailByUserOutput {
+  """ID"""
+  id: Int!
+
+  """패키지 종류"""
+  type: PackageType!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 결제방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """패키지 적용 성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+
+  """병원"""
+  hospital: Hospital!
+}
+
+"""상담 상세 조회 (관리자) output"""
+type SeeCounselDetailByUserOutput {
+  """ID"""
+  id: Int!
+
+  """상담 종류"""
+  type: CounselType!
+
+  """상담 가능 시간"""
+  counselTime: String
+
+  """검진 1희망 일자"""
+  desiredDate1: DateTime!
+
+  """검진 2희망 일자"""
+  desiredDate2: DateTime!
+
+  """문의 사항"""
+  inquiry: String
+
+  """예약 확정일"""
+  fixedReservationDate: DateTime
+
+  """우편번호"""
+  zip: String
+
+  """주소"""
+  address: String
+
+  """상세 주소"""
+  addressDetail: String
+
+  """패키지 총 가격"""
+  totalPrice: String
+
+  """패키지 기본 + 선택 가격"""
+  baseSelectPrice: String
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 추가 가격"""
+  addPrice: String
+
+  """수수료(%)"""
+  fee: Int
+
+  """결제 수단"""
+  paymentType: PackagePaymentType
+
+  """최신 상담 현황 종류"""
+  latestCounselStatusType: CounselStatusType!
+
+  """국가검진 진행 여부"""
+  isNational: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """회원"""
+  user: UserOnSeeCounselDetailByUserOutput
+
+  """패키지"""
+  package: PackageOnSeeCounselDetailByUserOutput
+
+  """추가 예약자"""
+  reserver: Reserver
+
+  """결제 정보"""
+  payment: Payment
+}
+
+"""상담 패키지 조회 (관리자) output - 기본/선택 검사"""
+type ListOnSeeCounselDetailOutputs {
+  """ID"""
+  id: Int!
+
+  """정렬 순서"""
+  index: Int
+
+  """분류명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 세부 항목"""
+  checkupSmallTypes: [CheckupSmallType!]!
+
+  """검진 대분류"""
+  checkupLargeType: CheckupLargeType
+}
+
+"""상담 패키지 조회 (관리자) output - 기본 검사"""
+type DefaultPackageOnSeeCounselDetailOutputs {
+  """검사 ID"""
+  id: Int!
+
+  """검진명"""
+  name: String!
+
+  """검진 세부 항목들"""
+  lists: [ListOnSeeCounselDetailOutputs!]!
+}
+
+"""상담 패키지 조회 (관리자) output -  검사"""
+type DefaultChoicePackageOnSeeCounselPackageOutput {
+  """검사 ID"""
+  id: Int!
+
+  """검진명"""
+  name: String!
+
+  """필수 선택 개수"""
+  requiredChoiceCount: Int!
+
+  """검진 세부 항목들"""
+  lists: [ListOnSeeCounselDetailOutputs!]!
+}
+
+"""상담 패키지 조회 (관리자) output - 추가 검사"""
+type DefaultAddPackageOnSeeCounselPackageByUserOutput {
+  """검사 ID"""
+  id: Int!
+
+  """검진명"""
+  name: String!
+
+  """검진 세부 항목들"""
+  lists: [AddListOnSeeCounselPackageByUserOutput!]!
+}
+
+"""상담 패키지 조회 output"""
+type SeeCounselPackageByUserOutput {
+  """ID"""
+  id: Int!
+
+  """패키지 종류"""
+  type: PackageType!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 결제방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """패키지 적용 성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+  choices: [DefaultChoicePackageOnSeeCounselPackageOutput!]!
+  bases: [DefaultPackageOnSeeCounselDetailOutputs!]!
+  adds: [DefaultAddPackageOnSeeCounselPackageByUserOutput!]
+
+  """선택된 패키지 기본검사"""
+  selectedBases: [DefaultPackageOnSeeCounselDetailOutputs!]!
+
+  """선택된 패키지 선택검사"""
+  selectedChoices: [DefaultPackageOnSeeCounselDetailOutputs!]
+
+  """선택된 패키지 추가검사"""
+  selectedAdds: [DefaultPackageOnSeeCounselDetailOutputs!]
+}
+
+"""패키지 상세 조회 (회원) output"""
+type CheckupSmallTypeOnSeeCounselPackageByUserOutput {
+  """ID"""
+  id: Int!
+
+  """분류명"""
+  name: String!
+
+  """설명"""
+  description: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 중분류"""
+  checkupMediumType: CheckupMediumType!
+
+  """가격"""
+  price: String!
+}
+
+"""패키지 상세 조회 (회원) output"""
+type AddListOnSeeCounselPackageByUserOutput {
+  """ID"""
+  id: Int!
+
+  """정렬 순서"""
+  index: Int
+
+  """분류명"""
+  name: String!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """검진 세부 항목"""
+  checkupSmallTypes: [CheckupSmallTypeOnSeeCounselPackageByUserOutput!]!
+
+  """검진 대분류"""
+  checkupLargeType: CheckupLargeType
+}
+
+"""특정 병원의 패키지 상세"""
+type SeeCurrentPackagesOutput {
+  """실시간 상담내역 조회 - ouput"""
+  packages: [PackageOnSeeCurrentPackagesOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""실시간 예약 내역 조회 (사용자) - 패키지"""
+type PackageOnSeeCurrentPackagesOutput {
+  """패키지 ID"""
+  id: Float!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 타입"""
+  type: PackageType!
+
+  """병원 코드"""
+  hospitalCode: Int!
+
+  """병원명"""
+  hospitalName: String!
+
+  """우편번호"""
+  zip: String!
+
+  """주소"""
+  address: String!
+
+  """상세 주소"""
+  addressDetail: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """성별"""
+  gender: Gender
+
+  """위도"""
+  latitude: Float!
+
+  """경도"""
+  longitude: Float!
+
+  """기본 검사 개수"""
+  packageBaseCount: Int!
+
+  """선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """썸네일 이미지 파일명"""
+  thumbnail: String
+
+  """기업 ID 목록"""
+  enterprises: String
+
+  """패키지 결제 타입"""
+  paymentType: PackagePaymentType!
+
+  """패키지 id"""
+  packageId: Int!
+
+  """연령대"""
+  age: Int
+
+  """성별"""
+  userGender: Gender!
+
+  """생성 시간"""
+  createdAt: DateTime!
+
+  """사용자 이름"""
+  userName: String!
+
+  """거리 (km)"""
+  distance: Float!
+}
+
+"""병원 관리자 목록 조회 (관리자) output - 병원 관리자"""
+type HospitalAdminOnSeeHospitalAdminsByAdminOutput {
+  """권한"""
+  role: Role!
+
+  """이메일(아이디)"""
+  email: String
+
+  """관리자 이름"""
+  name: String
+
+  """관리자 연락처"""
+  phone: String
+
+  """OTP Secret"""
+  otpSecret: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """병원"""
+  hospital: Hospital!
+}
+
+"""병원 관리자 목록 조회 (관리자) output"""
+type SeeHospitalAdminsByAdminOutput {
+  """병원 관리자들"""
+  hospitalAdmins: [HospitalAdminOnSeeHospitalAdminsByAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""기업 목록 조회 (관리자) output"""
+type SeeEnterprisesOutput {
+  """기업들"""
+  enterprises: [Enterprise!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""기업 상세 조회 (관리자) output - 사용자 정보"""
+type PersonalInfoOnSeeEnterpriseDetailByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """이름"""
+  name: String!
+
+  """연락처"""
+  phone: String!
+
+  """생일"""
+  birth: String!
+
+  """성별"""
+  gender: Gender
+
+  """우편번호"""
+  zip: String
+
+  """주소"""
+  address: String
+
+  """상세 주소"""
+  addressDetail: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """기본 지원금"""
+  basicMoney: String
+
+  """회원 정보"""
+  user: User
+}
+
+"""기업 상세 조회 (관리자) output"""
+type SeeEnterpriseDetailByAdminOutput {
+  """ID"""
+  id: String!
+
+  """회사명"""
+  name: String!
+
+  """회사 코드"""
+  code: String!
+
+  """우편번호"""
+  zip: String
+
+  """주소"""
+  address: String
+
+  """상세 주소"""
+  addressDetail: String
+
+  """사업자 번호"""
+  corporateNumber: String!
+
+  """전화 번호"""
+  phone: String
+
+  """대표자명"""
+  representative: String
+
+  """담당자명"""
+  managerName: String
+
+  """담당자 연락처"""
+  managerPhone: String
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """사용자 정보들"""
+  personalInfos: [PersonalInfoOnSeeEnterpriseDetailByAdminOutput!]
+}
+
+"""기업 사용자 정보 생성 (관리자) output"""
+type CreateEnterprisePersonalInfosByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """이름"""
+  name: String!
+
+  """연락처"""
+  phone: String!
+
+  """생일"""
+  birth: String!
+
+  """성별"""
+  gender: Gender
+
+  """우편번호"""
+  zip: String
+
+  """주소"""
+  address: String
+
+  """상세 주소"""
+  addressDetail: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """기본 지원금"""
+  basicMoney: String
+
+  """회원 정보"""
+  user: User
+
+  """기업"""
+  enterprise: Enterprise
+}
+
+"""기업 사용자 정보 목록 조회 (관리자) output - 사용자 정보"""
+type UserOnSeeEnterprisePersonalInfosOutput {
+  """권한"""
+  role: Role!
+
+  """로그인 종류"""
+  kind: LoginKind!
+
+  """아이디(이메일)"""
+  email: String!
+
+  """소셜 로그인 ID"""
+  socialLoginId: String
+
+  """탈퇴일"""
+  deletedAt: DateTime
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime!
+
+  """사용자 정보"""
+  personalInfo: PersonalInfo!
+
+  """탈퇴 사유"""
+  withdrawalCategory: WithdrawalCategory
+
+  """기업 추천 코드"""
+  enterpriseCodes: [EnterpriseCode!]
+}
+
+"""기업 사용자 정보 목록 조회 (관리자) output - 사용자 정보"""
+type PersonalInfoOnSeeEnterprisePersonalInfosOutput {
+  """ID"""
+  id: Int!
+
+  """이름"""
+  name: String!
+
+  """연락처"""
+  phone: String!
+
+  """생일"""
+  birth: String!
+
+  """성별"""
+  gender: Gender
+
+  """우편번호"""
+  zip: String
+
+  """주소"""
+  address: String
+
+  """상세 주소"""
+  addressDetail: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """기본 지원금"""
+  basicMoney: String
+
+  """회원 정보"""
+  user: UserOnSeeEnterprisePersonalInfosOutput
+
+  """기업"""
+  enterprise: Enterprise
+
+  """기업 추천 코드"""
+  enterpriseCode: String
+
+  """기업 추천 코드 사용 일자"""
+  enterpriseCodeUsedAt: DateTime
+}
+
+"""기업 사용자 정보 목록 조회 (관리자) output"""
+type SeeEnterprisePersonalInfosOutput {
+  """기업들"""
+  personalInfos: [PersonalInfoOnSeeEnterprisePersonalInfosOutput!]
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""기업/단체 검진 문의 목록 조회 (관리자) output"""
+type SeeEnterpriseCounselsByAdminOutput {
+  """기업/단체 검진 문의들"""
+  enterpriseCounsels: [EnterpriseCounsel!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""이용 후기 목록 조회 (회원) output - 이용 후기"""
+type ReviewOnSeeReviewsOutput {
+  """ID"""
+  id: Int!
+
+  """내용"""
+  content: String!
+
+  """검진일"""
+  checkupDate: DateTime!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """이용후기 이미지들"""
+  images: [ReviewImage!]!
+
+  """검진센터"""
+  hospital: Hospital!
+
+  """작성자"""
+  writer: String!
+
+  """병원 이미지들"""
+  hospitalImages: [HospitalImage!]!
+}
+
+"""이용 후기 목록 조회 (회원) output"""
+type SeeReviewsOutput {
+  """이용 후기들"""
+  reviews: [ReviewOnSeeReviewsOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""이용 후기 목록 조회 (관리자) output - 이용 후기"""
+type UserOnSeeReviewsByAdminOutput {
+  """권한"""
+  role: Role!
+
+  """로그인 종류"""
+  kind: LoginKind!
+
+  """아이디(이메일)"""
+  email: String!
+
+  """소셜 로그인 ID"""
+  socialLoginId: String
+
+  """탈퇴일"""
+  deletedAt: DateTime
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime!
+
+  """사용자 정보"""
+  personalInfo: PersonalInfo!
+
+  """탈퇴 사유"""
+  withdrawalCategory: WithdrawalCategory
+}
+
+"""이용 후기 목록 조회 (관리자) output - 이용 후기"""
+type ReviewOnSeeReviewsByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """내용"""
+  content: String!
+
+  """검진일"""
+  checkupDate: DateTime!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """이용후기 이미지들"""
+  images: [ReviewImage!]!
+
+  """검진센터"""
+  hospital: Hospital!
+
+  """작성자"""
+  user: UserOnSeeReviewsByAdminOutput!
+}
+
+"""이용 후기 목록 조회 (관리자) output"""
+type SeeReviewsByAdminOutput {
+  """이용 후기들"""
+  reviews: [ReviewOnSeeReviewsByAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""이용 후기 상세 조회 (회원) output"""
+type SeeReviewDetailOutput {
+  """ID"""
+  id: Int!
+
+  """내용"""
+  content: String!
+
+  """검진일"""
+  checkupDate: DateTime!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """이용후기 이미지들"""
+  images: [ReviewImage!]!
+
+  """검진센터"""
+  hospital: Hospital!
+
+  """작성자"""
+  writer: String!
+}
+
+type GraphHospitalOnSeeDashboardOutput {
+  """일자"""
+  day: DateTime!
+
+  """값"""
+  result: Int!
+}
+
+type UserDataOnSeeDashboardOutput {
+  """총 회원 수"""
+  totalCount: Int!
+
+  """가입 회원 수"""
+  registerCount: Int!
+
+  """비회원 수"""
+  unregisterCount: Int!
+
+  """회원 가입한 기업회원 수"""
+  enterpriseRegisterCount: Int!
+
+  """회원 가입 안한 기업 회원 수"""
+  enterpriseUnregisterCount: Int!
+}
+
+type GraphUserOnSeeDashboardOutput {
+  """일자"""
+  day: DateTime!
+
+  """값"""
+  result: UserDataOnSeeDashboardOutput!
+}
+
+type SeeDashboardOutput {
+  """회원 수"""
+  userCount: [GraphUserOnSeeDashboardOutput!]!
+
+  """제휴 병원 수"""
+  partnerHospitalCount: [GraphHospitalOnSeeDashboardOutput!]!
+}
+
+type GraphDataOnSeeHospitalDashboardOutput {
+  """일자"""
+  day: DateTime!
+
+  """값"""
+  result: Int!
+}
+
+type SeeHospitalDashboardOutput {
+  """회원 수"""
+  dayFixReservationCount: [GraphDataOnSeeHospitalDashboardOutput!]!
+
+  """제휴 병원 수"""
+  monthFixReservationCount: [GraphDataOnSeeHospitalDashboardOutput!]!
+}
+
+"""매출 목록 조회 (관리자) output - 병원"""
+type HospitalOnSeeSalesOutput {
+  """ID"""
+  id: Int!
+
+  """패키지 종류"""
+  type: PackageType!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 결제방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """패키지 적용 성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+
+  """병원"""
+  hospital: Hospital!
+
+  """기업들"""
+  enterprises: [Enterprise!]
+}
+
+"""매출 목록 조회 (관리자) output - 회원"""
+type UserOnSeeSalesOutput {
+  """권한"""
+  role: Role!
+
+  """로그인 종류"""
+  kind: LoginKind!
+
+  """아이디(이메일)"""
+  email: String!
+
+  """소셜 로그인 ID"""
+  socialLoginId: String
+
+  """탈퇴일"""
+  deletedAt: DateTime
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime!
+
+  """사용자 정보"""
+  personalInfo: PersonalInfo!
+
+  """탈퇴 사유"""
+  withdrawalCategory: WithdrawalCategory
+}
+
+"""매출 목록 조회 (관리자) output - 패키지"""
+type PackageOnSeeSalesOutput {
+  """ID"""
+  id: Int!
+
+  """상담 종류"""
+  type: CounselType!
+
+  """상담 가능 시간"""
+  counselTime: String
+
+  """검진 1희망 일자"""
+  desiredDate1: DateTime!
+
+  """검진 2희망 일자"""
+  desiredDate2: DateTime!
+
+  """문의 사항"""
+  inquiry: String
+
+  """예약 확정일"""
+  fixedReservationDate: DateTime
+
+  """우편번호"""
+  zip: String
+
+  """주소"""
+  address: String
+
+  """상세 주소"""
+  addressDetail: String
+
+  """패키지 총 가격"""
+  totalPrice: String
+
+  """패키지 기본 + 선택 가격"""
+  baseSelectPrice: String
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 추가 가격"""
+  addPrice: String
+
+  """수수료(%)"""
+  fee: Int
+
+  """결제 수단"""
+  paymentType: PackagePaymentType
+
+  """최신 상담 현황 종류"""
+  latestCounselStatusType: CounselStatusType!
+
+  """국가검진 진행 여부"""
+  isNational: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """매출 목록"""
+  package: HospitalOnSeeSalesOutput!
+
+  """정산 금액"""
+  calculated: String!
+
+  """회원"""
+  user: UserOnSeeSalesOutput
+
+  """제3자 예약"""
+  reserver: Reserver
+
+  """정산 미포함 추가검사 금액"""
+  nonSalesAddPrice: String!
+}
+
+"""매출 목록 조회 (관리자) output"""
+type SeeSalesOutput {
+  """매출 목록"""
+  sales: [PackageOnSeeSalesOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""기업 관리자 목록 조회 (관리자) output - 기업 관리자"""
+type EnterpriseAdminOnSeeEnterpriseAdminsByAdminOutput {
+  """권한"""
+  role: Role!
+
+  """이메일(아이디)"""
+  email: String
+
+  """관리자 이름"""
+  name: String
+
+  """관리자 연락처"""
+  phone: String
+
+  """OTP Secret"""
+  otpSecret: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """기업"""
+  enterprise: Enterprise!
+}
+
+"""기업 관리자 목록 조회 (관리자) output"""
+type SeeEnterpriseAdminsByAdminOutput {
+  """기업 관리자들"""
+  enterpriseAdmins: [EnterpriseAdminOnSeeEnterpriseAdminsByAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""추가 예약자 목록 조회 (관리자) - output"""
+type SeeReserversByPlatformAdminOutput {
+  """추가 예약자들"""
+  reservers: [ReserverOnSeeReserversByPlatformAdmin!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""추가 예약자 목록 조회 (관리자) - output"""
+type ReserverOnSeeReserversByPlatformAdmin {
+  """ID"""
+  id: Int!
+
+  """추가 예약자명"""
+  name: String!
+
+  """생년월일"""
+  birth: String
+
+  """연락처"""
+  phone: String
+
+  """성별"""
+  gender: Gender
+
+  """이메일"""
+  email: String
+
+  """우편번호"""
+  zip: String
+
+  """주소"""
+  address: String
+
+  """상세 주소"""
+  addressDetail: String
+
+  """관계"""
+  relation: String
+
+  """외국인 여부"""
+  isForeigner: Boolean
+
+  """개인정보 수집 및 이용동의 동의 여부"""
+  isAgree: Boolean
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """신청인"""
+  user: User
+
+  """메모"""
+  memo: String
+
+  """등록한 관리자"""
+  platformAdmin: PlatformAdmin
+}
+
+"""추가 예약자 목록 조회 (회원) - output"""
+type SeeReserversByUserOutput {
+  """추가 예약자들"""
+  reservers: [Reserver!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""내 찜 패키지 목록 조회 (회원) - 패키지"""
+type PackageOnSeeMyFavoritePackagesByUserOutput {
+  """패키지 ID"""
+  id: Float!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 타입"""
+  type: PackageType!
+
+  """병원 코드"""
+  hospitalCode: Int!
+
+  """병원명"""
+  hospitalName: String!
+
+  """우편번호"""
+  zip: String!
+
+  """주소"""
+  address: String!
+
+  """상세 주소"""
+  addressDetail: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """성별"""
+  gender: Gender
+
+  """위도"""
+  latitude: Float!
+
+  """경도"""
+  longitude: Float!
+
+  """기본 검사 개수"""
+  packageBaseCount: Int!
+
+  """선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """썸네일 이미지 파일명"""
+  thumbnail: String
+
+  """기업 ID 목록"""
+  enterprises: String
+
+  """패키지 결제 타입"""
+  paymentType: PackagePaymentType!
+
+  """거리 (km)"""
+  distance: Float!
+
+  """찜 여부"""
+  isFavorite: Boolean!
+}
+
+"""내 찜 패키지 목록 조회 (회원)"""
+type SeeMyFavoritePackagesByUserOutput {
+  """패키지들"""
+  packages: [PackageOnSeeMyFavoritePackagesByUserOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""이벤트 조회 (관리자) output - 패키지"""
+type PackageOnSeeEventsByPlatformAdmin {
+  """ID"""
+  id: Int!
+
+  """패키지 종류"""
+  type: PackageType!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 결제방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """패키지 적용 성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+
+  """병원"""
+  hospital: Hospital!
+}
+
+"""이벤트 조회 (관리자) output"""
+type EventsOnSeeEventsByPlatformAdminOutput {
+  """ID"""
+  id: Int!
+
+  """제목"""
+  title: String!
+
+  """내용"""
+  content: String!
+
+  """썸네일 이미지 파일명"""
+  thumbnail: String!
+
+  """배터 이미지 파일명"""
+  bannerImage: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """패키지들"""
+  packages: [PackageOnSeeEventsByPlatformAdmin!]!
+}
+
+"""이벤트 조회 (관리자) output"""
+type SeeEventsByPlatformAdminOutput {
+  """이벤트들"""
+  events: [EventsOnSeeEventsByPlatformAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""이벤트 조회 (사용자) output"""
+type EventsOnSeeEventsByUserOutput {
+  """ID"""
+  id: Int!
+
+  """제목"""
+  title: String!
+
+  """내용"""
+  content: String!
+
+  """썸네일 이미지 파일명"""
+  thumbnail: String!
+
+  """배터 이미지 파일명"""
+  bannerImage: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """패키지들"""
+  packages: [Package!]!
+
+  """병원"""
+  hospital: Hospital!
+}
+
+"""이벤트 조회 (사용자) output"""
+type SeeEventsByUserOutput {
+  """이벤트들"""
+  events: [EventsOnSeeEventsByUserOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""이벤트 상세 조회 (관리자) output"""
+type SeeEventDetailByPlatformAdminOutput {
+  """ID"""
+  id: Int!
+
+  """제목"""
+  title: String!
+
+  """내용"""
+  content: String!
+
+  """썸네일 이미지 파일명"""
+  thumbnail: String!
+
+  """배터 이미지 파일명"""
+  bannerImage: String
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """패키지들"""
+  packages: [PackageOnSeeEventDetailByPlatformAdminOutput!]!
+}
+
+"""이벤트 상세 조회 (관리자) - 패키지"""
+type PackageOnSeeEventDetailByPlatformAdminOutput {
+  """ID"""
+  id: Int!
+
+  """패키지 종류"""
+  type: PackageType!
+
+  """패키지명"""
+  name: String!
+
+  """패키지 코드"""
+  code: String!
+
+  """가격"""
+  price: String!
+
+  """할인가"""
+  discountPrice: String
+
+  """패키지 결제방식"""
+  paymentType: PackagePaymentType!
+
+  """총 선택 검사 개수"""
+  requiredChoiceCount: Int!
+
+  """패키지 적용 성별"""
+  gender: Gender
+
+  """예약 가능 여부"""
+  isVisible: Boolean!
+
+  """이벤트 여부"""
+  isEvent: Boolean!
+
+  """삭제 여부"""
+  isDelete: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """수정일"""
+  updatedAt: DateTime
+
+  """조회수"""
+  viewCount: Int!
+
+  """병원"""
+  hospital: Hospital!
+}
+
+"""프로모션 조회 (사용자) output"""
+type SeePromotionsByUserOutput {
+  """프로 모션들"""
+  promotions: [Promotion!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""건강 정보 조회 (관리자) output"""
+type PromotionssOnSeePromotionsByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """제목"""
+  title: String!
+
+  """내용"""
+  content: String!
+
+  """고정 여부"""
+  isFix: Boolean!
+
+  """썸네일 이미지 파일명"""
+  thumbnail: String!
+
+  """배터 이미지 파일명"""
+  bannerImage: String
+
+  """조회수"""
+  viewCount: Int!
+
+  """시작일"""
+  startedAt: DateTime!
+
+  """종료일"""
+  endedAt: DateTime!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """관리자"""
+  platformAdmin: PlatformAdmin!
+}
+
+"""프로모션 조회 (관리자) output"""
+type SeePromotionsByAdminOutput {
+  """프로모션 들"""
+  promotions: [PromotionssOnSeePromotionsByAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""상품 상세 조회 output"""
+type SeeGiftOutput {
+  """ID"""
+  id: Int!
+
+  """상품명"""
+  name: String!
+
+  """가격"""
+  price: String!
+
+  """상품 상세 정보"""
+  info: String!
+
+  """상품 파일"""
+  giftFiles: [GiftFile!]!
+
+  """상품 고시"""
+  giftNotifications: [GiftNotification!]!
+}
+
+"""상품 상세 조회 (관리자) output"""
+type SeeGiftByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """노출 순서"""
+  index: Int!
+
+  """상품명"""
+  name: String!
+
+  """가격"""
+  price: String!
+
+  """최소 수량"""
+  minQuantity: Int!
+
+  """최대 수량"""
+  maxQuantity: Int
+
+  """조회 수"""
+  viewCount: Int!
+
+  """판매량"""
+  saleCount: Int!
+
+  """상품 상세 정보"""
+  info: String!
+
+  """노출 여부"""
+  isVisible: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """상품 파일"""
+  giftFiles: [GiftFile!]!
+
+  """상품 고시"""
+  giftNotifications: [GiftNotification!]!
+}
+
+"""상품 목록 조회 output - 상품"""
+type GiftOnSeeGiftsOutput {
+  """ID"""
+  id: Int!
+
+  """상품명"""
+  name: String!
+
+  """가격"""
+  price: String!
+
+  """상품 상세 정보"""
+  info: String!
+
+  """상품 파일"""
+  giftFiles: [GiftFile!]!
+}
+
+"""상품 목록 조회 output"""
+type SeeGiftsOutput {
+  """상품들"""
+  gifts: [GiftOnSeeGiftsOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""상품 목록 조회 (관리자) output - 상품"""
+type GiftOnSeeGiftsByAdminOutput {
+  """ID"""
+  id: Int!
+
+  """노출 순서"""
+  index: Int!
+
+  """상품명"""
+  name: String!
+
+  """가격"""
+  price: String!
+
+  """최소 수량"""
+  minQuantity: Int!
+
+  """최대 수량"""
+  maxQuantity: Int
+
+  """조회 수"""
+  viewCount: Int!
+
+  """판매량"""
+  saleCount: Int!
+
+  """상품 상세 정보"""
+  info: String!
+
+  """노출 여부"""
+  isVisible: Boolean!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """상품 파일"""
+  giftFiles: [GiftFile!]!
+}
+
+"""상품 목록 조회 (관리자) output"""
+type SeeGiftsByAdminOutput {
+  """상품들"""
+  gifts: [GiftOnSeeGiftsByAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""법인 목록 조회 output"""
+type SeeCorporationsOutput {
+  """법인들"""
+  corporations: [Corporation!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""선물하기 상세 조회 (관리자) output - 회원"""
+type UserOnSeeGiftOrderByAdminOutput {
+  """이름"""
+  name: String!
+
+  """이메일"""
+  email: String
+}
+
+"""선물하기 상세 조회 (관리자) output - 법인"""
+type CorporationOnSeeGiftOrderByAdminOutput {
+  """법인명"""
+  name: String!
+
+  """법인 로그인 ID"""
+  loginId: String!
+}
+
+"""선물하기 상세 조회 (관리자) output"""
+type SeeGiftOrderByAdminOutput {
+  """주문 코드"""
+  code: String!
+
+  """선물하기 종류"""
+  giftOrderKind: GiftOrderKind!
+
+  """선결제 상태"""
+  paymentStatus: PaymentStatus!
+
+  """환불 상태"""
+  refundStatus: RefundStatus!
+
+  """수령 여부"""
+  isReceived: Boolean!
+
+  """받는 사람 이름"""
+  takerName: String
+
+  """받는 사람 연락처"""
+  takerPhone: String
+
+  """총 수량"""
+  quantity: Int!
+
+  """사용 수량"""
+  usedQuantity: Int!
+
+  """총 금액"""
+  cost: String!
+
+  """구매 취소 가능 일자"""
+  cancellableDate: DateTime!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """결제일"""
+  paidAt: DateTime
+
+  """취소일"""
+  cancelledAt: DateTime
+
+  """취소 금액"""
+  cancelledAmount: String
+
+  """상품명"""
+  giftName: String!
+
+  """주문자"""
+  giver: UserOnSeeGiftOrderByAdminOutput
+
+  """수신인"""
+  taker: UserOnSeeGiftOrderByAdminOutput
+
+  """법인"""
+  corporation: CorporationOnSeeGiftOrderByAdminOutput
+}
+
+"""선물하기 종류"""
+enum GiftOrderKind {
+  """개인"""
+  INDIVIDUAL
+
+  """법인"""
+  CORPORATION
+}
+
+"""환불 상태"""
+enum RefundStatus {
+  """NONE"""
+  NONE
+
+  """취소 요청"""
+  CANCEL_WAIT
+
+  """취소 완료"""
+  CANCEL_SUCCESS
+
+  """환불 요청"""
+  REFUND_WAIT
+
+  """환불 요청"""
+  REFUND_SUCCESS
+}
+
+"""선물하기 상세 조회 (회원) output - 상품"""
+type GiftOnSeeGiftOrderByUserOutput {
+  """상품명"""
+  name: String!
+
+  """가격"""
+  price: String!
+
+  """상품 파일"""
+  giftFiles: [GiftFile!]!
+}
+
+"""선물하기 상세 조회 (회원) output"""
+type SeeGiftOrderByUserOutput {
+  """주문 코드"""
+  code: String!
+
+  """선결제 상태"""
+  paymentStatus: PaymentStatus!
+
+  """환불 상태"""
+  refundStatus: RefundStatus!
+
+  """받는 사람 이름"""
+  takerName: String
+
+  """총 수량"""
+  quantity: Int!
+
+  """총 금액"""
+  cost: String!
+
+  """구매 취소 가능 일자"""
+  cancellableDate: DateTime!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """결제일"""
+  paidAt: DateTime
+
+  """취소일"""
+  cancelledAt: DateTime
+
+  """취소 금액"""
+  cancelledAmount: String
+
+  """상품명"""
+  gift: GiftOnSeeGiftOrderByUserOutput!
+}
+
+"""선물하기 목록 조회 (관리자) output - 회원"""
+type UserOnSeeGiftOrdersByAdminOutput {
+  """이름"""
+  name: String!
+
+  """이메일"""
+  email: String
+}
+
+"""선물하기 목록 조회 (관리자) output - 법인"""
+type CorporationOnSeeGiftOrdersByAdminOutput {
+  """법인명"""
+  name: String!
+
+  """법인 로그인 ID"""
+  loginId: String!
+}
+
+"""선물하기 목록 조회 (관리자) output - 선물하기"""
+type GiftOrderOnSeeGiftOrdersByAdminOutput {
+  """주문 코드"""
+  code: String!
+
+  """선물하기 종류"""
+  giftOrderKind: GiftOrderKind!
+
+  """선결제 상태"""
+  paymentStatus: PaymentStatus!
+
+  """환불 상태"""
+  refundStatus: RefundStatus!
+
+  """받는 사람 이름"""
+  takerName: String
+
+  """총 수량"""
+  quantity: Int!
+
+  """사용 수량"""
+  usedQuantity: Int!
+
+  """총 금액"""
+  cost: String!
+
+  """구매 취소 가능 일자"""
+  cancellableDate: DateTime!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """결제일"""
+  paidAt: DateTime
+
+  """취소일"""
+  cancelledAt: DateTime
+
+  """취소 금액"""
+  cancelledAmount: String
+
+  """상품명"""
+  giftName: String!
+
+  """주문자"""
+  giver: UserOnSeeGiftOrdersByAdminOutput
+
+  """수신인"""
+  taker: UserOnSeeGiftOrdersByAdminOutput
+
+  """법인"""
+  corporation: CorporationOnSeeGiftOrdersByAdminOutput
+}
+
+"""선물하기 목록 조회 (관리자) output"""
+type SeeGiftOrdersByAdminOutput {
+  """선물하기"""
+  giftOrders: [GiftOrderOnSeeGiftOrdersByAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""선물하기 내역 조회 (회원) output - 상품"""
+type GiftOnSeeGiftOrdersByUserOutput {
+  """상품명"""
+  name: String!
+
+  """가격"""
+  price: String!
+
+  """상품 파일"""
+  giftFiles: [GiftFile!]!
+}
+
+"""선물하기 내역 조회 (회원) output - 선물하기"""
+type GiftOrderOnSeeGiftOrdersByUserOutput {
+  """주문 코드"""
+  code: String!
+
+  """선결제 상태"""
+  paymentStatus: PaymentStatus!
+
+  """환불 상태"""
+  refundStatus: RefundStatus!
+
+  """받는 사람 이름"""
+  takerName: String
+
+  """총 수량"""
+  quantity: Int!
+
+  """구매 취소 가능 일자"""
+  cancellableDate: DateTime!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """결제일"""
+  paidAt: DateTime
+
+  """취소일"""
+  cancelledAt: DateTime
+
+  """취소 금액"""
+  cancelledAmount: String
+
+  """상품명"""
+  gift: GiftOnSeeGiftOrdersByUserOutput!
+}
+
+"""선물하기 내역 조회 (회원) output"""
+type SeeGiftOrdersByUserOutput {
+  """선물하기"""
+  giftOrders: [GiftOrderOnSeeGiftOrdersByUserOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""매출 목록 조회 (관리자) output - 회원"""
+type UserOnSeeGiftSalesByAdminOutput {
+  """이름"""
+  name: String!
+
+  """이메일"""
+  email: String
+}
+
+"""매출 목록 조회 (관리자) output - 법인"""
+type CorporationOnSeeGiftSalesByAdminOutput {
+  """법인명"""
+  name: String!
+
+  """법인 로그인 ID"""
+  loginId: String!
+}
+
+"""매출 목록 조회 (관리자) output - 선물하기"""
+type GiftOrderOnSeeGiftSalesByAdminOutput {
+  """주문 코드"""
+  code: String!
+
+  """선물하기 종류"""
+  giftOrderKind: GiftOrderKind!
+
+  """선결제 상태"""
+  paymentStatus: PaymentStatus!
+
+  """환불 상태"""
+  refundStatus: RefundStatus!
+
+  """받는 사람 이름"""
+  takerName: String
+
+  """총 수량"""
+  quantity: Int!
+
+  """사용 수량"""
+  usedQuantity: Int!
+
+  """총 금액"""
+  cost: String!
+
+  """구매 취소 가능 일자"""
+  cancellableDate: DateTime!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """결제일"""
+  paidAt: DateTime
+
+  """취소일"""
+  cancelledAt: DateTime
+
+  """취소 금액"""
+  cancelledAmount: String
+
+  """상품명"""
+  giftName: String!
+
+  """주문자"""
+  giver: UserOnSeeGiftSalesByAdminOutput
+
+  """법인"""
+  corporation: CorporationOnSeeGiftSalesByAdminOutput
+
+  """정산 금액"""
+  calcAmount: String!
+}
+
+"""매출 목록 조회 (관리자) output"""
+type SeeGiftSalesByAdminOutput {
+  """선물하기"""
+  giftOrders: [GiftOrderOnSeeGiftSalesByAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""기프티콘 환불 요청 목록 조회 (관리자) output - 상품"""
+type GiftOnSeeRequestRefundGiftconsByAdminOutput {
+  """상품명"""
+  name: String!
+
+  """가격"""
+  price: String!
+}
+
+"""기프티콘 환불 요청 목록 조회 (관리자) output - 기프티콘"""
+type GifticonOnSeeRequestRefundGiftconsByAdminOutput {
+  """코드"""
+  code: String!
+
+  """환불 상태"""
+  refundStatus: RefundStatus!
+
+  """사용 일자"""
+  usedAt: DateTime
+
+  """유효기간"""
+  expiredAt: DateTime!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """환불 금액"""
+  refundedAmount: String
+
+  """환불 요청일"""
+  refundRequestedAt: DateTime
+
+  """상품"""
+  gift: GiftOnSeeRequestRefundGiftconsByAdminOutput!
+
+  """계좌"""
+  account: Account
+}
+
+"""기프티콘 환불 요청 목록 조회 (관리자) output"""
+type SeeRequestRefundGiftconsByAdminOutput {
+  """환불 요청 기프티콘들"""
+  requestRefundGifticons: [GifticonOnSeeRequestRefundGiftconsByAdminOutput!]!
+
+  """총 개수"""
+  totalCount: Int!
+}
+
+"""기프티콘 목록 조회 (회원) output - 상품"""
+type GiftOnSeeGiftconsByUserOutput {
+  """상품명"""
+  name: String!
+
+  """가격"""
+  price: String!
+}
+
+"""기프티콘 목록 조회 (회원) output - 기프티콘"""
+type GifticonOnSeeGiftconsByUserOutput {
+  """코드"""
+  code: String!
+
+  """환불 상태"""
+  refundStatus: RefundStatus!
+
+  """사용 일자"""
+  usedAt: DateTime
+
+  """유효기간"""
+  expiredAt: DateTime!
+
+  """생성일"""
+  createdAt: DateTime!
+
+  """환불 금액"""
+  refundedAmount: String
+
+  """환불 요청일"""
+  refundRequestedAt: DateTime
+
+  """상품"""
+  gift: GiftOnSeeGiftconsByUserOutput!
+
+  """주문자명"""
+  giverName: String!
+}
+
+"""기프티콘 목록 조회 (회원) output"""
+type SeeGiftconsByUserOutput {
+  """기프티콘들"""
+  gifticons: [GifticonOnSeeGiftconsByUserOutput!]!
+
+  """사용 개수"""
+  usedCount: Int!
+
+  """미사용 개수"""
+  unusedCount: Int!
+}
+
+type Query {
+  """관리자 토큰 생성"""
+  createAccessTokenByPlatformAdmin(
+    """이메일(아이디)"""
+    email: String!
+
+    """OTP 인증번호"""
+    code: String!
+  ): String!
+
+  """관리자 검증"""
+  validatePlatformAdmin(
+    """이메일(아이디)"""
+    email: String!
+
+    """비밀번호"""
+    password: String!
+  ): ValidationPlatformAdminOutput!
+
+  """관리자 OTP QR Code 생성"""
+  createOtpQrCode(
+    """아이디(이메일)"""
+    email: String!
+  ): CreateOtpQrCodeOutput!
+
+  """내 정보 보기 (관리자)"""
+  seeMyInfoByAdmin: PlatformAdmin!
+
+  """관리자 목록 조회 (관리자)"""
+  seePlatformAdminsByAdmin(
+    """검색어(이메일, 이름, 연락처)"""
+    searchWord: String
+
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+  ): SeePlatformAdminsByAdminOutput!
+
+  """회원 토큰 생성"""
+  createAccessTokenByUser(
+    """로그인 종류"""
+    kind: LoginKind!
+
+    """이메일(아이디)"""
+    email: String
+
+    """비밀번호"""
+    password: String
+
+    """소셜로그인 토큰"""
+    socialToken: String
+  ): String!
+
+  """아이디(이메일) 찾기"""
+  findUserEmail(
+    """imp uid"""
+    impUid: String!
+  ): String!
+
+  """내 정보 보기 (회원)"""
+  seeMyInfoByUser: SeeMyInfoByUserOutput!
+
+  """회원 목록 조회 (관리자)"""
+  seeUsersByAdmin(
+    """검색어(아이디(이메일), 닉네임, 이름, 휴대폰)"""
+    searchWord: String
+
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+  ): SeeUsersByAdminOutput!
+
+  """회원 상세 조회 (관리자)"""
+  seeUserDetailByAdmin(
+    """아이디(이메일)"""
+    email: String!
+  ): SeeUserDetailByAdminOutput!
+
+  """회원 상세 조회 (병원 관리자)"""
+  seeUserDetailByHospitalAdmin(
+    """아이디(이메일)"""
+    email: String!
+  ): SeeUserDetailByAdminOutput!
+
+  """회원들에 대한 지표 - (관리자)"""
+  seeUsersStatsByPlatformAdmin(
+    """기준 일"""
+    referDate: DateTime!
+  ): SeeUsersStatsByPlatformAdminOutput!
+
+  """결제 내역 조회- 관리자"""
+  seePaymentsByAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(이름, 패키지명, 병원명)"""
+    searchWord: String
+
+    """이메일"""
+    email: String
+  ): SeePaymentByOutput!
+
+  """결제 내역 조회- 병원 관리자"""
+  seePaymentsByHospitalAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(이름, 패키지명, 병원명)"""
+    searchWord: String
+
+    """이메일"""
+    email: String
+  ): SeePaymentByOutput!
+
+  """결제 내역 조회- 기업 관리자"""
+  seePaymentsByEnterpriseAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(이름, 패키지명, 병원명)"""
+    searchWord: String
+
+    """이메일"""
+    email: String
+  ): SeePaymentByOutput!
+
+  """문의 미답변 개수 조회 (관리자)"""
+  seeCountNotReplyInquiry: Int!
+
+  """내 문의 목록 조회 (회원)"""
+  seeMyInquiries(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+  ): SeeMyInquiriesOutput!
+
+  """전체 문의 목록 조회 (관리자)"""
+  seeAllInquiriesByAdmin(
+    """검색어(문의 종류, 닉네임, 문의 내용, 답변 내용)"""
+    searchWord: String
+
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+  ): SeeAllInquiriesByAdminOutput!
+
+  """회원 문의 목록 조회 (관리자)"""
+  seeUserInquiriesByAdmin(
+    """검색어(ID, 문의 종류, 닉네임, 문의 내용, 답변 내용)"""
+    searchWord: String
+
+    """회원 아이디(이메일)"""
+    email: String!
+
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+  ): SeeUserInquiriesByAdminOutput!
+
+  """내 문의 상세 조회 (회원)"""
+  seeMyInquiryDetail(
+    """문의 ID"""
+    id: Int!
+  ): SeeMyInquiryDetailOutput!
+
+  """문의 종류 조회 (회원)"""
+  seeUserInquiryCategoriesByUser: [UserInquiryCategory!]!
+
+  """FAQ 목록 조회"""
+  seeFaqs(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(질문, 답변)"""
+    searchWord: String
+  ): SeeFaqsOutput!
+
+  """FAQ 목록 조회 (관리자)"""
+  seeFaqsByAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(질문, 답변)"""
+    searchWord: String
+  ): SeeFaqsByAdminOutput!
+
+  """공지사항 목록 조회"""
+  seeNotices(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+  ): SeeNoticesOutput!
+
+  """공지사항 목록 조회 (관리자)"""
+  seeNoticesByAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(제목, 내용, 작성자)"""
+    searchWord: String
+  ): SeeNoticesByAdminOutput!
+
+  """공지사항 상세 조회"""
+  seeNoticeDetail(
+    """공지사항 ID"""
+    id: Int!
+  ): Notice!
+
+  """약관 상세 조회"""
+  seePolicyDetail(
+    """약관 종류 ID"""
+    policyCategoryId: Int!
+  ): Policy
+
+  """약관 목록 조회 (관리자)"""
+  seePoliciesByAdmin(
+    """검색어(종류, 내용)"""
+    searchWord: String
+
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+  ): SeePoliciesByAdminOutput!
+
+  """약관 종류 조회"""
+  seePolicyCategories(
+    """검색어(약관 종류명)"""
+    searchWord: String
+
+    """약관 위치"""
+    kind: String
+  ): [SeePolicyCategoriesOutput!]!
+
+  """관리자 권한 목록 조회 (관리자)"""
+  seePlatformAdminRole: [PlatformAdminRole!]!
+
+  """지도에서 병원 목록 조회"""
+  seeHospitalsOnMap(
+    """위도"""
+    latitude: Float!
+
+    """경도"""
+    longitude: Float!
+
+    """반경 (km)"""
+    radius: Int!
+
+    """병원 제휴 여부"""
+    isPartner: Boolean
+  ): [RedisHospital!]!
+
+  """병원 목록 조회 (관리자)"""
+  seeHospitalsByAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(아이디(이메일), 닉네임, 이름, 휴대폰)"""
+    searchWord: String
+
+    """제휴병원 여부"""
+    isPartner: Boolean
+
+    """노출 순서"""
+    orderBy: Boolean
+  ): SeeHospitalsByAdminOutput!
+
+  """병원별 정보 조회"""
+  seeHospitalInfo(
+    """병원 코드"""
+    code: Int!
+  ): SeeHospitalInfoOutput!
+
+  """병원별 정보 조회 (관리자)"""
+  seeHospitalInfoByAdmin(
+    """병원 코드"""
+    code: Int!
+  ): SeeHospitalInfoByAdminOutput!
+
+  """특정 기업별 병원 목록 조회 (기업 관리자)"""
+  seeEnterpriseHospitalsByEnterpriseAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(병원명)"""
+    searchWord: String
+  ): SeeEnterpriseHospitalsOutput!
+
+  """병원명 목록 검색"""
+  seeHospitalNames(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(병원명)"""
+    searchWord: String!
+
+    """제휴병원 여부"""
+    isPartner: Boolean
+  ): SeeHospitalNamesOutput!
+
+  """병원 수수료 변경 이력 조회 (관리자)"""
+  seeHospitalFeeChangeLogsByAdmin(
+    """병원 코드"""
+    code: Int!
+
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+  ): SeeHospitalFeeChangeLogsByAdminOutput!
+
+  """시도 목록 조회"""
+  seeSiDos(
+    """기업 추천 코드"""
+    usableEnterpriseCode: String
+  ): [SeeSiDosOutput!]!
+
+  """제휴 문의 미답변 개수 조회 (관리자)"""
+  seeCountNotConfirmedPartnershipInquiry: Int!
+
+  """제휴 문의 목록 조회 (관리자)"""
+  seePartnershipInquiriesByAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(회사명, email, 담당자명)"""
+    searchWord: String
+  ): SeePartnershipInquiriesByAdminOutput!
+
+  """제휴문의 카테고리 조회"""
+  seePartnershipInquiryCategories(
+    """검색어(제휴문의 카테고리명)"""
+    searchWord: String
+  ): [PartnershipInquiryCategory!]!
+
+  """건강 정보 목록 조회 (사용자)"""
+  seeHealthInfosByUser(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+  ): SeeHealthInfosByUserOutput!
+
+  """건강 정보 목록 조회 (관리자)"""
+  seeHealthInfosByAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(제목, 내용, 작성자)"""
+    searchWord: String
+  ): SeeHealthInfosByAdminOutput!
+
+  """건강 정보 상세 조회(회원)"""
+  seeHealthInfoDetail(
+    """건강 정보 ID"""
+    id: Int!
+  ): HealthInfo!
+
+  """건강 정보 상세 조회(관리자)"""
+  seeHealthInfoDetailByAdmin(
+    """건강 정보 ID"""
+    id: Int!
+  ): HealthInfo!
+
+  """배너 조회 (관리자)"""
+  seeBannersByAdmin(
+    """배너 위치"""
+    positions: [BannerPosition!]!
+  ): [Banner!]!
+
+  """배너 조회 (사용자)"""
+  seeBannersByUser(
+    """배너 위치"""
+    position: [BannerPosition!]!
+  ): [Banner!]!
+
+  """탈퇴 사유 목록 조회"""
+  seeWithdrawalCategories: [WithdrawalCategory!]!
+
+  """진료 항목 목록 조회"""
+  seeClinicTypes: [ClinicType!]!
+
+  """병원별 진료 항목 조회"""
+  seeHospitalClinicTypes(
+    """병원 코드"""
+    code: Int!
+  ): [SeeHospitalClinicTypesOutput!]!
+
+  """패키지 목록 조회 (사용자)"""
+  seePackagesByUser(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """위도 (latitude)"""
+    latitude: Float!
+
+    """경도 (longitude)"""
+    longitude: Float!
+
+    """시도 코드"""
+    siDoCd: [Int!]
+
+    """병원 등급 ID 배열"""
+    hospitalClasseIds: [Int!]!
+
+    """검색어(병원명)"""
+    searchWord: String
+
+    """기업 추천 코드"""
+    usableEnterpriseCode: String
+
+    """패키지 검색 조건 (거리순/가격순/조회순)"""
+    packageSortStandard: PackageSortStandard!
+
+    """패키지 정렬 방향 (오름차순/내림차순)"""
+    orderDirection: OrderDirection
+
+    """패키지 검색 조건 (성별)"""
+    gender: [PackageGender!]
+
+    """보기 기준"""
+    viewBy: ViewBy! = PACKAGE
+
+    """주요 검진 종류"""
+    checkupType: [String]
+
+    """이벤트 여부"""
+    event: Boolean
+
+    """병원 코드"""
+    hospitalCode: Int
+
+    """가격 범위"""
+    priceRange: [PriceOnSeePackageByUserInput!]
+  ): SeePackagesByUserOutput!
+
+  """패키지 목록 조회 (관리자)"""
+  seePackagesByAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """패키지 종류"""
+    packageType: PackageType
+
+    """이벤트 여부"""
+    isEvent: Boolean
+
+    """검색어(패키지명, 병원명)"""
+    searchWord: String
+  ): SeePackagesByAdminOutput!
+
+  """패키지 상세 조회 (회원)"""
+  seePackageDetailByUser(
+    """패키지 ID"""
+    id: Int!
+
+    """위도 (latitude)"""
+    latitude: Float
+
+    """경도 (longitude)"""
+    longitude: Float
+  ): SeePackageDetailByUserOutput!
+
+  """패키지 상세 조회 (관리자)"""
+  seePackageDetailByAdmin(
+    """패키지 ID"""
+    id: Int!
+
+    """위도 (latitude)"""
+    latitude: Float
+
+    """경도 (longitude)"""
+    longitude: Float
+  ): SeePackageDetailByAdminOutput!
+
+  """패키지 상세 조회 (병원 관리자)"""
+  seePackageDetailByHospitalAdmin(
+    """패키지 ID"""
+    id: Int!
+
+    """위도 (latitude)"""
+    latitude: Float
+
+    """경도 (longitude)"""
+    longitude: Float
+  ): SeePackageDetailByAdminOutput!
+
+  """특정 병원의 패키지 목록 조회"""
+  seeHospitalPackages(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """병원 코드"""
+    code: Int
+
+    """패키지 타입"""
+    type: PackageType
+
+    """검색어(패키지명)"""
+    searchWord: String
+  ): SeeHospitalPackagesOutput!
+
+  """특정 병원의 패키지 목록 조회 (병원 관리자)"""
+  seeHospitalPackagesByHospitalAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """병원 코드"""
+    code: Int
+
+    """패키지 타입"""
+    type: PackageType
+
+    """검색어(패키지명)"""
+    searchWord: String
+  ): SeeHospitalPackagesOutput!
+
+  """특정 기업의 패키지 목록 조회"""
+  seeEnterprisePackages(
+    """기업 코드"""
+    code: String
+
+    """검색어(패키지명)"""
+    searchWord: String
+  ): [SeeEnterprisePackagesOutput!]!
+
+  """특정 기업의 패키지 목록 조회 (기업 관리자)"""
+  seeEnterprisePackagesByEnterpriseAdmin(
+    """기업 코드"""
+    code: String
+
+    """검색어(패키지명)"""
+    searchWord: String
+  ): [SeeEnterprisePackagesOutput!]!
+
+  """패키지 간 비교"""
+  seeComparePackage(
+    """검색어"""
+    searchWord: String!
+
+    """위도"""
+    latitude: Float!
+
+    """경도"""
+    longitude: Float!
+  ): [ComparePackageOutput!]!
+
+  """의료 장비 목록 조회"""
+  seeClinicDevices: [ClinicDevice!]!
+
+  """병원별 의료 장비 목록 조회"""
+  seeHospitalClinicDevices(
+    """병원 코드"""
+    code: Int!
+  ): [SeeHospitalClinicDevicesOutput!]!
+
+  """검진 중분류 조회(관리자)"""
+  seeCheckupMediumTypes: [CheckupMediumType!]!
+
+  """검진 중분류 조회 (병원 관리자)"""
+  seeCheckupMediumTypesByHospitalAdmin: [CheckupMediumType!]!
+
+  """검진 소분류 조회"""
+  seeCheckupSmallTypes(
+    """검진 중분류 ID"""
+    checkupMediumTypeId: Int!
+  ): [CheckupSmallType!]!
+
+  """병원 스케쥴(예약 불가일) 조회"""
+  seeHospitalSchedule(
+    """병원 코드"""
+    code: Int!
+
+    """조회 시작일"""
+    gte: DateTime!
+
+    """조회 종료일"""
+    lt: DateTime!
+  ): SeeHospitalScheduleOutput!
+
+  """병원 스케쥴(예약 불가일) 조회 (병원 관리자)"""
+  seeHospitalScheduleByHospitalAdmin(
+    """조회 시작일"""
+    gte: DateTime!
+
+    """조회 종료일"""
+    lt: DateTime!
+  ): SeeHospitalScheduleOutput!
+
+  """상담 대기 개수 조회 (관리자)"""
+  seeCountWaitCounsel: Int!
+
+  """상담 병원 전달 완료 대기 개수 조회 (병원 관리자)"""
+  seeCountTransferCompleteCounsel: Int!
+
+  """예약 확정 목록 조회 (회원)"""
+  seeCounselsByUser(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """조회 시작일(포함)"""
+    gte: DateTime!
+
+    """조회 종료일(포함)"""
+    lte: DateTime!
+  ): SeeCounselsByUserOutput!
+
+  """상담 목록 조회 (관리자)"""
+  seeCounselsByAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(회원명, 패키지명, 병원명)"""
+    searchWord: String
+
+    """아이디(이메일)"""
+    email: String
+
+    """상담 진행상태"""
+    latestCounselStatusType: CounselStatusType
+
+    """상담 검색 날짜 종류"""
+    counselSearchDateType: CounselSearchDateType
+
+    """시작일"""
+    startedAt: DateTime
+
+    """종료일"""
+    endedAt: DateTime
+
+    """정확한 검색어 여부"""
+    isExact: Boolean
+  ): SeeCounselsOutput!
+
+  """상담 목록 조회 (병원 관리자)"""
+  seeCounselsByHospitalAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(회원명, 패키지명, 병원명)"""
+    searchWord: String
+
+    """아이디(이메일)"""
+    email: String
+
+    """상담 진행상태"""
+    latestCounselStatusType: CounselStatusType
+
+    """상담 검색 날짜 종류"""
+    counselSearchDateType: CounselSearchDateType
+
+    """시작일"""
+    startedAt: DateTime
+
+    """종료일"""
+    endedAt: DateTime
+
+    """정확한 검색어 여부"""
+    isExact: Boolean
+  ): SeeCounselsOutput!
+
+  """상담 목록 조회 (기업 관리자)"""
+  seeCounselsByEnterpriseAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(회원명, 패키지명, 병원명)"""
+    searchWord: String
+
+    """아이디(이메일)"""
+    email: String
+
+    """상담 진행상태"""
+    latestCounselStatusType: CounselStatusType
+
+    """상담 검색 날짜 종류"""
+    counselSearchDateType: CounselSearchDateType
+
+    """시작일"""
+    startedAt: DateTime
+
+    """종료일"""
+    endedAt: DateTime
+
+    """정확한 검색어 여부"""
+    isExact: Boolean
+  ): SeeCounselsOutput!
+
+  """상담 상세 조회 (회원)"""
+  seeCounselDetailByUser(
+    """패키지 ID"""
+    id: Int!
+  ): SeeCounselDetailByUserOutput!
+
+  """상담 상세 조회 (관리자)"""
+  seeCounselDetailByAdmin(
+    """패키지 ID"""
+    id: Int!
+  ): SeeCounselDetailOutput!
+
+  """상담 상세 조회 (병원 관리자)"""
+  seeCounselDetailByHospitalAdmin(
+    """패키지 ID"""
+    id: Int!
+  ): SeeCounselDetailOutput!
+
+  """상담 상세 조회 (기업 관리자)"""
+  seeCounselDetailByEnterpriseAdmin(
+    """패키지 ID"""
+    id: Int!
+  ): SeeCounselDetailOutput!
+
+  """상담 패키지 조회 (회원)"""
+  seeCounselPackageByUser(
+    """패키지 ID"""
+    id: Int!
+  ): SeeCounselPackageByUserOutput!
+
+  """최근 예약 내역 조회"""
+  seeCurrentPackages(
+    """위도"""
+    latitude: Float!
+
+    """경도"""
+    longitude: Float!
+
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+  ): SeeCurrentPackagesOutput!
+
+  """병원 관리자 토큰 생성"""
+  createAccessTokenByHospitalAdmin(
+    """이메일(아이디)"""
+    email: String!
+
+    """비밀번호"""
+    password: String!
+  ): String!
+
+  """병원 관리자 목록 조회 (관리자)"""
+  seeHospitalAdminsByAdmin(
+    """검색어(이메일, 병원명)"""
+    searchWord: String
+
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+  ): SeeHospitalAdminsByAdminOutput!
+
+  """기업 목록 조회 (관리자)"""
+  seeEnterprisesByAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(회사명)"""
+    searchWord: String
+  ): SeeEnterprisesOutput!
+
+  """기업 목록 조회 (병원 관리자)"""
+  seeEnterprisesByHospitalAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(회사명)"""
+    searchWord: String
+  ): SeeEnterprisesOutput!
+
+  """기업 상세 조회 (관리자)"""
+  seeEnterpriseDetailByAdmin(
+    """기업 ID"""
+    id: String!
+  ): SeeEnterpriseDetailByAdminOutput!
+
+  """기업 사용자 정보 목록 조회 (관리자)"""
+  seeEnterprisePersonalInfosByAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(회사명, 이름, 연락처)"""
+    searchWord: String
+  ): SeeEnterprisePersonalInfosOutput!
+
+  """기업 사용자 정보 목록 조회 (기업 관리자)"""
+  seeEnterprisePersonalInfosByEnterpriseAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(회사명, 이름, 연락처)"""
+    searchWord: String
+  ): SeeEnterprisePersonalInfosOutput!
+
+  """기업/단체 검진 문의 미확인 개수 조회 (관리자)"""
+  seeCountNotConfirmedEnterpriseCounsel: Int!
+
+  """기업/단체 검진 문의 목록 조회 (관리자)"""
+  seeEnterpriseCounselsByAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(기업/단체명, 이메일)"""
+    searchWord: String
+  ): SeeEnterpriseCounselsByAdminOutput!
+
+  """이용 후기 목록 조회 (사용자)"""
+  seeReviewsByUser(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+  ): SeeReviewsOutput!
+
+  """내 이용 후기 목록 조회 (회원)"""
+  seeMyReviews(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+  ): SeeReviewsOutput!
+
+  """이용 후기 상세 조회 (사용자)"""
+  seeReviewDetailByUser(
+    """이용 후기 ID"""
+    id: Int!
+  ): SeeReviewDetailOutput!
+
+  """이용 후기 목록 조회 (관리자)"""
+  seeReviewsByAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(내용, 이름)"""
+    searchWord: String
+  ): SeeReviewsByAdminOutput!
+
+  """대시보드 데이터 조회 (관리자)"""
+  seeDashboard: SeeDashboardOutput!
+
+  """대시보드 데이터 조회 (병원 관리자)"""
+  seeHospitalDashboard: SeeHospitalDashboardOutput!
+
+  """대시보드 데이터 조회 (기업 관리자)"""
+  seeEnterpriseDashboard: SeeHospitalDashboardOutput!
+
+  """매출 목록 조회 (관리자)"""
+  seeSalesByAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """이메일"""
+    email: String
+
+    """검색어(이름, 패키지명, 병원명)"""
+    searchWord: String
+
+    """병원 코드"""
+    hospitalCode: Int
+
+    """기업 코드"""
+    enterpriseCode: String
+
+    """패키지 종류"""
+    packageType: PackageType
+
+    """패키지 코드"""
+    packageCode: String
+
+    """검색 시작일"""
+    startedAt: DateTime
+
+    """검색 종료일"""
+    endedAt: DateTime
+  ): SeeSalesOutput!
+
+  """매출 목록 조회 (병원 관리자)"""
+  seeSalesByHospitalAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """이메일"""
+    email: String
+
+    """검색어(이름, 패키지명, 병원명)"""
+    searchWord: String
+
+    """병원 코드"""
+    hospitalCode: Int
+
+    """기업 코드"""
+    enterpriseCode: String
+
+    """패키지 종류"""
+    packageType: PackageType
+
+    """패키지 코드"""
+    packageCode: String
+
+    """검색 시작일"""
+    startedAt: DateTime
+
+    """검색 종료일"""
+    endedAt: DateTime
+  ): SeeSalesOutput!
+
+  """매출 목록 조회 (기업 관리자)"""
+  seeSalesByEnterpriseAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """이메일"""
+    email: String
+
+    """검색어(이름, 패키지명, 병원명)"""
+    searchWord: String
+
+    """병원 코드"""
+    hospitalCode: Int
+
+    """기업 코드"""
+    enterpriseCode: String
+
+    """패키지 종류"""
+    packageType: PackageType
+
+    """패키지 코드"""
+    packageCode: String
+
+    """검색 시작일"""
+    startedAt: DateTime
+
+    """검색 종료일"""
+    endedAt: DateTime
+  ): SeeSalesOutput!
+
+  """기업 관리자 토큰 생성"""
+  createAccessTokenByEnterpriseAdmin(
+    """이메일(아이디)"""
+    email: String!
+
+    """비밀번호"""
+    password: String!
+  ): String!
+
+  """기업 관리자 목록 조회 (관리자)"""
+  seeEnterpriseAdminsByAdmin(
+    """검색어(이메일, 기업명)"""
+    searchWord: String
+
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+  ): SeeEnterpriseAdminsByAdminOutput!
+
+  """추가 예약자 목록 조회 (관리자)"""
+  seeReserversByPlatformAdmin(
+    """검색어(이메일, 이름, 휴대폰, 신청인 이름)"""
+    searchWord: String
+
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """이메일"""
+    email: String
+  ): SeeReserversByPlatformAdminOutput!
+
+  """추가 예약자 목록 조회 (회원)"""
+  seeReserversByUser(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+  ): SeeReserversByUserOutput!
+
+  """추가 예약자 상세 조회 (회원)"""
+  seeReserverDetailByUser(
+    """추가 예약자 ID"""
+    id: Int!
+  ): Reserver!
+
+  """비회원 개인정보 이용동의 알림톡 만기 여부 확인"""
+  seePrivacyBizmsgTtlCheck(
+    """암호화된 사용자 정보"""
+    encUserInfo: String!
+  ): Boolean!
+
+  """내 찜 목록 조회 (회원)"""
+  seeMyFavoritePackagesByUser(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """위도 (latitude)"""
+    latitude: Float!
+
+    """경도 (longitude)"""
+    longitude: Float!
+
+    """패키지 종류(일반/기업)"""
+    packageType: PackageType!
+
+    """패키지 검색 조건 (거리순/가격순)"""
+    packageSortStandard: PackageSortStandard!
+
+    """패키지 정렬 방향 (오름차순/내림차순)"""
+    orderDirection: OrderDirection!
+
+    """검색어(병원명)"""
+    searchWord: String
+  ): SeeMyFavoritePackagesByUserOutput!
+
+  """이벤트 목록 조회 (사용자)"""
+  seeEventsByUser(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+  ): SeeEventsByUserOutput!
+
+  """이벤트 목록 조회 (관리자)"""
+  seeEventsByPlatformAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(패키지명, 병원명, 제목)"""
+    searchWord: String
+  ): SeeEventsByPlatformAdminOutput!
+
+  """이벤트 상세 조회 (관리자)"""
+  seeEventDetailByPlatformAdmin(
+    """이벤트 ID"""
+    id: Int!
+  ): SeeEventDetailByPlatformAdminOutput!
+
+  """이벤트 상세 조회 (사용자)"""
+  seeEventDetailByUser(
+    """이벤트 ID"""
+    id: Int!
+  ): Event!
+
+  """검진 대분류 조회"""
+  seeCheckupLargeTypes: [CheckupLargeType!]!
+
+  """프로모션 목록 조회 (사용자)"""
+  seePromotionsByUser(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """진행중 여부"""
+    isRunning: Boolean
+  ): SeePromotionsByUserOutput!
+
+  """프로모션 목록 조회 (관리자)"""
+  seePromotionsByAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(제목, 내용, 작성자)"""
+    searchWord: String
+
+    """진행중 여부"""
+    isRunning: Boolean
+  ): SeePromotionsByAdminOutput!
+
+  """프로모션 상세 조회(회원)"""
+  seePromotionDetail(
+    """프로모션 ID"""
+    id: Int!
+  ): Promotion!
+
+  """프로모션 상세 조회(관리자)"""
+  seePromotionDetailByAdmin(
+    """프로모션 ID"""
+    id: Int!
+  ): Promotion!
+
+  """국가건강검진 대상여부 조회"""
+  confirmCheckupTarget(
+    """생년월일"""
+    identity: String!
+
+    """간편 로그인 종류"""
+    loginTypeLevel: String!
+
+    """이름"""
+    userName: String!
+
+    """연락처"""
+    phoneNo: String!
+
+    """통신사"""
+    telecom: String!
+  ): Boolean!
+
+  """국가건강검진결과 조회"""
+  seeCheckupResult: Boolean!
+
+  """국가건강검진결과 조회"""
+  seeCheckupResult2: Boolean!
+
+  """상품 목록 조회"""
+  seeGifts(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(상품명)"""
+    searchWord: String
+  ): SeeGiftsOutput!
+
+  """상품 목록 조회 (관리자)"""
+  seeGiftsByAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(상품명)"""
+    searchWord: String
+  ): SeeGiftsByAdminOutput!
+
+  """상품 상세 조회 (회원)"""
+  seeGift(
+    """상품 ID"""
+    id: Int!
+  ): SeeGiftOutput!
+
+  """상품 상세 조회 (관리자)"""
+  seeGiftByAdmin(
+    """상품 ID"""
+    id: Int!
+  ): SeeGiftByAdminOutput!
+
+  """법인 목록 조회 (관리자)"""
+  seeCorporations(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(법인명, 대표자명)"""
+    searchWord: String
+  ): SeeCorporationsOutput!
+
+  """법인 토큰 생성"""
+  createAccessTokenByCorporation(
+    """법인 로그인 ID"""
+    loginId: String!
+
+    """비밀번호"""
+    password: String!
+  ): String!
+
+  """선물하기 목록 조회 (관리자)"""
+  seeGiftOrdersByAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(상품명)"""
+    searchWord: String
+
+    """검색 시작일"""
+    startedAt: DateTime = null
+
+    """검색 종료일"""
+    endedAt: DateTime = null
+  ): SeeGiftOrdersByAdminOutput!
+
+  """선물하기 상세 조회 (관리자)"""
+  seeGiftOrderByAdmin(
+    """선물하기 코드"""
+    code: String!
+  ): SeeGiftOrderByAdminOutput!
+
+  """선물 대상 회원 여부 조회"""
+  checkGiftTaker(
+    """이름"""
+    name: String!
+
+    """연락처"""
+    phone: String!
+  ): Boolean!
+
+  """선물하기 merchantUid 요청 (회원)"""
+  requestGiftOrderMerchantUidByUser(
+    """이름"""
+    takerName: String!
+
+    """연락처"""
+    takerPhone: String!
+
+    """수량"""
+    quantity: Int!
+
+    """상품 ID"""
+    giftId: Int!
+  ): String!
+
+  """선물하기 merchantUid 요청 (법인)"""
+  requestGiftOrderMerchantUidByCorporation(
+    """수량"""
+    quantity: Int!
+
+    """상품 ID"""
+    giftId: Int!
+  ): String!
+
+  """선물하기 내역 조회 (회원)"""
+  seeGiftOrdersByUser(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색 시작일"""
+    startedAt: DateTime!
+
+    """검색 종료일"""
+    endedAt: DateTime!
+  ): SeeGiftOrdersByUserOutput!
+
+  """선물하기 상세 조회 (회원)"""
+  seeGiftOrderByUser(
+    """선물하기 코드"""
+    code: String!
+  ): SeeGiftOrderByUserOutput!
+
+  """매출 목록 조회 (관리자)"""
+  seeGiftSalesByAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """검색어(상품명)"""
+    searchWord: String = null
+
+    """검색 시작일"""
+    startedAt: DateTime = null
+
+    """검색 종료일"""
+    endedAt: DateTime = null
+  ): SeeGiftSalesByAdminOutput!
+
+  """기프티콘 목록 조회 (회원)"""
+  seeGifticonsByUser(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+
+    """사용 여부"""
+    isUsed: Boolean!
+  ): SeeGiftconsByUserOutput!
+
+  """기프티콘 환불 요청 목록 조회 (관리자)"""
+  seeRequestRefundGifticonsByAdmin(
+    """가져올 개수"""
+    take: Int!
+
+    """시작할 지점"""
+    skip: Int!
+  ): SeeRequestRefundGiftconsByAdminOutput!
+
+  """환불 요청 대기 개수 조회 (관리자)"""
+  seeRefundWaitCount: Int!
+
+  """은행 목록 조회"""
+  seeBanks: [Bank!]!
+
+  """계좌 조회"""
+  seeAccountByUser: Account
+}
+
+"""패키지 검색 조건"""
+enum PackageSortStandard {
+  DISTANCE
+  PRICE
+  VIEW
+}
+
+"""정렬 방향"""
+enum OrderDirection {
+  DESC
+  ASC
+}
+
+"""패키지 성별"""
+enum PackageGender {
+  MALE
+  FEMALE
+  UNISEX
+}
+
+"""보기 기준"""
+enum ViewBy {
+  PACKAGE
+  HOSPITAL
+}
+
+input PriceOnSeePackageByUserInput {
+  """최소 가격"""
+  startPrice: Int!
+
+  """최대 가격"""
+  endPrice: Int
+}
+
+"""상담 검색 날짜 종류"""
+enum CounselSearchDateType {
+  DESIRE_DATE
+  FIXED_RESERVATION_DATE
+  CREATED_AT
+}
+
+type Mutation {
+  """로그인 관리자 OTP Secret 설정"""
+  updateOtpSecretOnLogin(
+    """관리자 아이디(이메일)"""
+    email: String!
+
+    """OTP Secret"""
+    otpSecret: String!
+
+    """OTP 인증 코드"""
+    code: String!
+  ): String!
+
+  """관리자 생성 (관리자)"""
+  createPlatformAdmin(
+    """아이디(이메일)"""
+    email: String!
+
+    """비밀번호"""
+    password: String!
+
+    """이름"""
+    name: String!
+
+    """연락처"""
+    phone: String!
+
+    """권한 id 배열"""
+    platformAdminRoleIds: [Int!]!
+  ): Boolean!
+
+  """관리자 수정 (관리자)"""
+  updatePlatformAdmin(
+    """아이디(이메일)"""
+    email: String!
+
+    """비밀번호"""
+    password: String
+
+    """이름"""
+    name: String
+
+    """연락처"""
+    phone: String
+
+    """권한 id 배열"""
+    platformAdminRoleIds: [Int!]
+  ): Boolean!
+
+  """관리자 삭제 (관리자)"""
+  deletePlatformAdmin(
+    """아이디(이메일)"""
+    email: String!
+  ): Boolean!
+
+  """관리자 비밀번호 변경 (관리자)"""
+  updatePasswordByPlatformAdmin(
+    """현재 비밀번호"""
+    currentPassword: String!
+
+    """새로운 비밀번호"""
+    newPassword: String!
+  ): Boolean!
+
+  """관리자 OTP Secret 업데이트 (관리자)"""
+  updateOtpSecret(
+    """관리자 아이디(이메일)"""
+    email: String!
+
+    """OTP Secret"""
+    otpSecret: String!
+
+    """OTP 인증 코드"""
+    code: String!
+  ): Boolean!
+
+  """관리자 OTP Secret 삭제 (관리자)"""
+  deleteOtpSecretByPlatformAdmin(
+    """아이디(이메일)"""
+    email: String!
+  ): Boolean!
+
+  """회원 생성"""
+  createUser(
+    """로그인 종류"""
+    kind: LoginKind!
+
+    """이메일(아이디)"""
+    email: String
+
+    """비밀번호"""
+    password: String
+
+    """imp uid"""
+    impUid: String
+
+    """소셜로그인 토큰"""
+    socialToken: String
+  ): CreateUserOutput!
+
+  """추가 예약자 상담 연결"""
+  transferReserverCounsel(
+    """유저 이메일"""
+    email: String!
+  ): Boolean!
+
+  """비밀번호 찾기"""
+  findUserPassword(
+    """이메일(아이디)"""
+    email: String!
+
+    """imp uid"""
+    impUid: String!
+
+    """비밀번호"""
+    password: String!
+  ): Boolean!
+
+  """비밀번호 변경 (회원)"""
+  updatePasswordByUser(
+    """현재 비밀번호"""
+    currentPassword: String!
+
+    """새로운 비밀번호"""
+    newPassword: String!
+  ): Boolean!
+
+  """회원탈퇴 (회원)"""
+  deleteUserByUser(
+    """탈퇴 사유 ID"""
+    withdrawalCategoryId: Int!
+  ): Boolean!
+
+  """탈퇴 철회 (관리자)"""
+  cancelUserWithdrawalByAdmin(
+    """이메일(아이디)"""
+    id: String!
+  ): Boolean!
+
+  """회원 기업 추천코드 삭제 (관리자)"""
+  deleteUserEnterpriseCodeByPlatformAdmin(
+    """유저 이메일, 추천코드 배열"""
+    userCodeInfos: [DeleteUserEnterpriseCodeByPlatformAdminInput!]!
+  ): Boolean!
+
+  """회원 정보 수정 (회원)"""
+  updateUserInfoByUser(
+    """imp uid"""
+    impUid: String
+
+    """우편 번호"""
+    zip: String
+
+    """주소"""
+    address: String
+
+    """상세 주소"""
+    addressDetail: String
+  ): Boolean!
+
+  """회원 정보 수정 (관리자)"""
+  updateUserAddressByAdmin(
+    """이메일"""
+    email: String!
+
+    """우편 번호"""
+    zip: String!
+
+    """주소"""
+    address: String!
+
+    """상세 주소"""
+    addressDetail: String!
+  ): Boolean!
+
+  """주문번호 만들기"""
+  createWaitPaymentByUser(
+    """총 금액"""
+    amount: String!
+
+    """기프티콘 코드"""
+    code: String = null
+  ): String!
+
+  """문의 생성 (회원)"""
+  createInquiryByUser(
+    """문의 유형 ID"""
+    userInquiryCategoryId: Int!
+
+    """내용"""
+    content: String!
+  ): Boolean!
+
+  """문의 답변 (관리자)"""
+  replyInquiryByAdmin(
+    """문의 ID"""
+    id: Int!
+
+    """답변"""
+    reply: String!
+  ): Boolean!
+
+  """문의 수정 (회원)"""
+  updateUserInquiry(
+    """문의 ID"""
+    id: Int!
+
+    """문의 카테고리 ID"""
+    userInquiryCategoryId: Int!
+
+    """내용"""
+    content: String!
+  ): Boolean!
+
+  """문의 삭제 (회원)"""
+  deleteUserInquiry(
+    """문의 ID"""
+    id: Int!
+  ): Boolean!
+
+  """FAQ 생성 (관리자)"""
+  createFaq(
+    """질문"""
+    question: String!
+
+    """답변"""
+    answer: String!
+  ): Boolean!
+
+  """FAQ 수정 (관리자)"""
+  updateFaq(
+    """FAQ ID"""
+    id: Int!
+
+    """질문"""
+    question: String
+
+    """답변"""
+    answer: String
+  ): Boolean!
+
+  """FAQ 삭제 (관리자)"""
+  deleteFaq(
+    """FAQ ID"""
+    id: Int!
+  ): Boolean!
+
+  """공지사항 생성 (관리자)"""
+  createNotice(
+    """제목"""
+    title: String!
+
+    """내용"""
+    content: String!
+
+    """상단고정 여부"""
+    isFix: Boolean!
+  ): Boolean!
+
+  """공지사항 수정 (관리자)"""
+  updateNotice(
+    """공지사항 ID"""
+    id: Int!
+
+    """제목"""
+    title: String
+
+    """내용"""
+    content: String
+
+    """상단고정 여부"""
+    isFix: Boolean
+  ): Boolean!
+
+  """공지사항 삭제 (관리자)"""
+  deleteNotice(
+    """공지사항 ID"""
+    id: Int!
+  ): Boolean!
+
+  """공지사항 이미지 업로드 (관리자)"""
+  uploadNoticeImage(file: Upload!): String!
+
+  """약관 생성 (관리자)"""
+  createPolicy(
+    """약관 종류 ID"""
+    policyCategoryId: Int!
+
+    """내용"""
+    content: String!
+  ): Boolean!
+
+  """약관 수정 (관리자)"""
+  updatePolicy(
+    """약관 ID"""
+    id: Int!
+
+    """약관 종류 ID"""
+    policyCategoryId: Int!
+
+    """내용"""
+    content: String!
+  ): Boolean!
+
+  """약관 삭제 (관리자)"""
+  deletePolicy(
+    """약관 ID"""
+    id: Int!
+  ): Boolean!
+
+  """약관 종류 생성 (관리자)"""
+  createPolicyCategoryByPlatformAdmin(
+    """약관 종류 이름"""
+    name: String!
+
+    """약관 위치 배열"""
+    kinds: [String!]
+  ): Boolean!
+
+  """약관 종류 수정 (관리자)"""
+  updatePolicyCategoryByPlatformAdmin(
+    """약관 종류 ID"""
+    id: Int!
+
+    """약관 종류 이름"""
+    name: String!
+
+    """약관 위치 """
+    kinds: [String!]
+  ): Boolean!
+
+  """약관 종류 삭제 (관리자)"""
+  deletePolicyCategoryByPlatformAdmin(
+    """약관 종류 id"""
+    id: Int!
+  ): Boolean!
+
+  """병원 생성 (관리자)"""
+  createHospitalByAdmin(
+    """병원명"""
+    name: String!
+
+    """우편 번호"""
+    zip: String!
+
+    """주소"""
+    address: String!
+
+    """상세 주소"""
+    addressDetail: String!
+
+    """위도"""
+    latitude: Float!
+
+    """경도"""
+    longitude: Float!
+
+    """연락처"""
+    phone: String!
+
+    """담당자명"""
+    managerName: String!
+
+    """담당자 연락처"""
+    managerPhone: String!
+
+    """제휴 여부"""
+    isPartner: Boolean!
+
+    """수수료(%)"""
+    fee: Int
+
+    """병원 설명"""
+    description: String
+
+    """주차(공지?)"""
+    park: String
+
+    """진료 시간"""
+    hospitalOfficeHour: HospitalOfficeHourOnCreateHospitalByAdminInput
+
+    """진료 항목들"""
+    clinicTypes: [ClinicTypeOnCreateHospitalByAdminInput!]!
+
+    """의료 장비들"""
+    clinicDevices: [ClinicDeviceOnCreateHospitalByAdminInput!]!
+
+    """thumbnail 이미지명"""
+    thumbnail: String!
+
+    """banner 이미지명 배열"""
+    banners: [String!]!
+
+    """부과세 여부"""
+    isVat: Boolean
+  ): Boolean!
+
+  """병원 정보 수정 (관리자)"""
+  updateHospitalInfoByAdmin(
+    """병원 코드"""
+    code: Int!
+
+    """병원명"""
+    name: String
+
+    """우편 번호"""
+    zip: String
+
+    """주소"""
+    address: String
+
+    """상세 주소"""
+    addressDetail: String
+
+    """위도"""
+    latitude: Float
+
+    """경도"""
+    longitude: Float
+
+    """전화번호"""
+    phone: String
+
+    """담당자명"""
+    managerName: String
+
+    """담당자 연락처"""
+    managerPhone: String
+
+    """제휴 여부"""
+    isPartner: Boolean
+
+    """수수료(%)"""
+    fee: Int
+
+    """병원 설명"""
+    description: String
+
+    """주차 정보"""
+    park: String
+
+    """부과세 여부"""
+    isVat: Boolean
+  ): Boolean!
+
+  """제휴문의 생성 (사용자)"""
+  createPartnershipInquiry(
+    """제휴문의 유형"""
+    partnershipInquiryCategoryId: Int!
+
+    """기업/단체명"""
+    groupName: String!
+
+    """기업 근로자 수"""
+    empNum: Int
+
+    """사업장 소재지"""
+    groupAddress: String
+
+    """담당자명"""
+    managerName: String!
+
+    """이메일"""
+    email: String!
+
+    """연락처"""
+    phone: String!
+
+    """문의 내용"""
+    content: String!
+  ): Boolean!
+
+  """제휴문의 확인 (관리자)"""
+  confirmPartnershipInquiryByAdmin(
+    """제휴문의 ID"""
+    id: Int!
+  ): Boolean!
+
+  """제휴문의 문의 진행사항 수정 (관리자)"""
+  updatePartnershipInquiryMemoByAdmin(
+    """제휴문의 ID"""
+    id: Int!
+
+    """문의 진행 사항"""
+    memo: String!
+  ): Boolean!
+
+  """제휴문의 카테고리 생성"""
+  createPartnershipInquiryCategory(
+    """제휴문의 카테고리명"""
+    name: String!
+  ): Boolean!
+
+  """제휴문의 카테고리 수정"""
+  updatePartnershipInquiryCategory(
+    """제휴문의 ID"""
+    id: Int!
+
+    """문의 진행 사항"""
+    name: String!
+  ): Boolean!
+
+  """제휴문의 카테고리 제거"""
+  deletePartnershipInquiryCategory(
+    """제휴문의 ID"""
+    id: Int!
+  ): Boolean!
+
+  """제휴문의 순서 수정"""
+  updatePartnershipInquiryIndex(
+    """제휴문의 카테고리 ID 배열"""
+    categoryTypes: [UpdateInquiryCategoryIdInput!]!
+  ): Boolean!
+
+  """건강정보 생성 (관리자)"""
+  createHealthInfo(
+    """제목"""
+    title: String!
+
+    """내용"""
+    content: String!
+
+    """상단고정 여부"""
+    isFix: Boolean!
+    thumbnailImage: Upload!
+  ): Boolean!
+
+  """건강정보 수정 (관리자)"""
+  updateHealthInfo(
+    """건강 정보 ID"""
+    id: Int!
+
+    """제목"""
+    title: String
+
+    """내용"""
+    content: String
+
+    """상단고정 여부"""
+    isFix: Boolean
+
+    """썸네일 이미지"""
+    thumbnailImage: Upload
+  ): Boolean!
+
+  """건강정보 이미지 업로드 (관리자)"""
+  uploadHealthInfoImage(file: Upload!): String!
+
+  """배너 생성 (관리자)"""
+  createBanner(
+    """배너 위치"""
+    position: BannerPosition!
+
+    """시작일"""
+    startedAt: DateTime!
+
+    """종료일"""
+    endedAt: DateTime!
+
+    """가격"""
+    price: String!
+
+    """이미지 url"""
+    url: String
+
+    """이미지 파일"""
+    file: Upload!
+
+    """모바일 이미지 파일"""
+    mobileFile: Upload
+  ): Boolean!
+
+  """배너 수정 (관리자)"""
+  updateBanner(
+    """배너 ID"""
+    id: Int!
+
+    """시작일"""
+    startedAt: DateTime
+
+    """종료일"""
+    endedAt: DateTime
+
+    """가격"""
+    price: String
+
+    """이미지 url"""
+    url: String
+
+    """이미지 파일"""
+    file: Upload
+
+    """모바일 이미지 파일"""
+    mobileFile: Upload
+  ): Boolean!
+
+  """배너 삭제 (관리자)"""
+  deleteBanner(
+    """배너 ID"""
+    id: Int!
+  ): Boolean!
+
+  """진료 항목 생성 (관리자)"""
+  createClinicType(
+    """진료 항목명"""
+    name: String!
+
+    """진료 항목 이미지 파일"""
+    imageFile: Upload!
+  ): Boolean!
+
+  """진료 항목 수정 (관리자)"""
+  updateClinicType(
+    """진료 항목 ID"""
+    id: Int!
+
+    """진료 항목명"""
+    name: String
+
+    """진료 항목 이미지 파일"""
+    imageFile: Upload
+  ): Boolean!
+
+  """진료 항목 삭제 (관리자)"""
+  deleteClinicType(
+    """진료 항목 ID"""
+    id: Int!
+  ): Boolean!
+
+  """병원별 진료 항목 수정 (관리자)"""
+  updateHospitalClinicTypes(
+    """병원 코드"""
+    code: Int!
+
+    """진료 항목들"""
+    clinicTypes: [UpdateHospitalClinicTypesInput!]!
+  ): Boolean!
+
+  """진료항목 순서 수정 (관리자)"""
+  updateClinicTypeIndex(
+    """진료항목 ID 배열"""
+    clinicTypes: [UpdateClinicTypeIndexInput!]!
+  ): Boolean!
+
+  """패키지 등록 (관리자)"""
+  createPackageByAdmin(
+    """병원 코드"""
+    code: Int!
+
+    """패키지 종류"""
+    type: PackageType!
+
+    """패키지명"""
+    name: String!
+
+    """가격"""
+    price: String!
+
+    """할인가"""
+    discountPrice: String
+
+    """이벤트 여부"""
+    isEvent: Boolean!
+
+    """패키지 결제방식"""
+    paymentType: PackagePaymentType!
+
+    """성별"""
+    gender: Gender
+
+    """기업들"""
+    enterprises: [EnterpriseOnCreatePackageByAdminInput!]
+
+    """기본 검사들"""
+    packageBases: [PackageBaseOnCreatePackageByAdminInput!]!
+
+    """선택 검사들"""
+    packageChoices: [PackageChoiceOnCreatePackageByAdminInput!]
+
+    """추가 검사들"""
+    packageAdds: [PackageAddOnCreatePackageByAdminInput!]
+  ): Boolean!
+
+  """패키지 수정 (관리자)"""
+  updatePackageByAdmin(
+    """패키지 ID"""
+    id: Int!
+
+    """패키지명"""
+    name: String
+
+    """가격"""
+    price: String
+
+    """할인가"""
+    discountPrice: String
+
+    """이벤트 여부"""
+    isEvent: Boolean
+
+    """패키지 결제방식"""
+    paymentType: PackagePaymentType
+
+    """성별"""
+    gender: Gender
+
+    """기업들"""
+    enterprises: [EnterpriseOnUpdatePackageByAdminInput!]
+  ): Boolean!
+
+  """패키지 삭제 (관리자)"""
+  deletePackageByAdmin(
+    """패키지 ID"""
+    id: Int!
+  ): Boolean!
+
+  """패키지 일괄 예약 가능 여부 토글 (관리자)"""
+  togglePackageVisibleByAdmin(
+    """패키지 ID 배열"""
+    ids: [Int!]!
+  ): Boolean!
+
+  """패키지 예약 가능 여부 수정 (관리자)"""
+  updatePackageVisibleByAdmin(
+    """패키지 ID"""
+    id: Int!
+
+    """예약 가능 여부"""
+    isVisible: Boolean!
+  ): Boolean!
+
+  """패키지 검사 등록 (관리자)"""
+  createPackageClass(
+    """패키지 ID"""
+    id: Int!
+
+    """패키지 검사 종류"""
+    type: PackageCheckupType!
+
+    """검사명"""
+    name: String!
+
+    """선택 검사 개수"""
+    requiredChoiceCount: Int
+
+    """검사 세부 항목 배열"""
+    lists: [CreatePackageClassInput!]!
+  ): Boolean!
+
+  """패키지 검사 수정 (관리자)"""
+  updatePackageClass(
+    """패키지 검사 ID"""
+    id: Int!
+
+    """패키지 검사 종류"""
+    type: PackageCheckupType!
+
+    """검사명"""
+    name: String
+
+    """선택 검사 개수"""
+    requiredChoiceCount: Int
+
+    """검사 세부 항목 배열"""
+    lists: [UpdatePackageClassInput!]
+  ): Boolean!
+
+  """패키지 검사 삭제 (관리자)"""
+  deletePackageClass(
+    """패키지 검사 ID"""
+    id: Int!
+
+    """검사 종류"""
+    type: PackageCheckupType!
+  ): Boolean!
+
+  """의료 장비 생성 (관리자)"""
+  createClinicDevice(
+    """의료 장비명"""
+    name: String!
+  ): Boolean!
+
+  """의료 장비 수정 (관리자)"""
+  updateClinicDevice(
+    """의료 장비 ID"""
+    id: Int!
+
+    """의료 장비명"""
+    name: String
+  ): Boolean!
+
+  """의료 장비 삭제 (관리자)"""
+  deleteClinicDevice(
+    """의료 장비 ID"""
+    id: Int!
+  ): Boolean!
+
+  """병원별 의료 장비 수정 (관리자)"""
+  updateHospitalClinicDevices(
+    """병원 코드"""
+    code: Int!
+
+    """의료 장비들"""
+    clinicDevices: [UpdateHospitalClinicDevicesInput!]!
+  ): Boolean!
+
+  """검진 중분류 등록 (관리자)"""
+  createCheckupMediumType(
+    """검진 중분류명"""
+    name: String!
+
+    """검진 대분류 ID"""
+    checkupLargeTypeId: Int!
+  ): Boolean!
+
+  """검진 중분류 수정 (관리자)"""
+  updateCheckupMediumType(
+    """검진 중분류 ID"""
+    id: Int!
+
+    """검진 중분류명"""
+    name: String!
+  ): Boolean!
+
+  """검진 중분류 삭제 (관리자)"""
+  deleteCheckupMediumType(
+    """검진 중분류 ID"""
+    ids: [Int!]!
+  ): Boolean!
+
+  """검진 중분류 순서 변경 (관리자)"""
+  updateCheckupMediumTypeIndex(
+    """검진 중분류 ID 배열"""
+    checkupMediumTypes: [UpdateCheckupMediumTypeIndexInput!]!
+  ): Boolean!
+
+  """검진 중분류 대분류 변경 (관리자)"""
+  updateCheckupMediumTypeParent(
+    """검진 대분류 ID"""
+    checkupLargeTypeId: Int
+
+    """검진 중분류 ID들"""
+    checkupMediumTypeIds: [Int!]!
+  ): Boolean!
+
+  """검진 소분류 등록 (관리자)"""
+  createCheckupSmallType(
+    """검진 중분류 ID"""
+    checkupMediumTypeId: Int!
+
+    """검진 소분류명"""
+    name: String!
+
+    """소분류 설명"""
+    description: String!
+  ): Boolean!
+
+  """검진 소분류 수정 (관리자)"""
+  updateCheckupSmallType(
+    """검진 소분류 ID"""
+    id: Int!
+
+    """검진 소분류명"""
+    name: String
+
+    """소분류 설명"""
+    description: String
+  ): Boolean!
+
+  """검진 소분류 삭제 (관리자)"""
+  deleteCheckupSmallType(
+    """검진 소분류 ID"""
+    ids: [Int!]!
+  ): Boolean!
+  uploadHospitalImage(
+    """병원 이미지 파일 업로드 (관리자)"""
+    file: Upload!
+  ): String!
+
+  """병원 이미지 수정 (관리자)"""
+  updateHospitalImages(
+    """병원 코드"""
+    code: Int!
+
+    """thumbnail 이미지명"""
+    thumbnail: String
+
+    """banner 이미지명 배열"""
+    banners: [String!]
+  ): Boolean!
+
+  """병원 스케쥴(예약 불가일) 생성 (관리자)"""
+  createHospitalScheduleByAdmin(
+    """병원 코드"""
+    code: Int
+
+    """예약 불가 종류"""
+    kind: HospitalScheduleKind!
+
+    """예약 불가일 배열"""
+    dates: [CreateHospitalScheduleInput!]!
+
+    """예약 불가 사유"""
+    content: String
+  ): Boolean!
+
+  """병원 스케쥴(예약 불가일) 생성 (병원 관리자)"""
+  createHospitalScheduleByHospitalAdmin(
+    """병원 코드"""
+    code: Int
+
+    """예약 불가 종류"""
+    kind: HospitalScheduleKind!
+
+    """예약 불가일 배열"""
+    dates: [CreateHospitalScheduleInput!]!
+
+    """예약 불가 사유"""
+    content: String
+  ): Boolean!
+
+  """병원 스케쥴(예약 불가일) 수정 (관리자)"""
+  updateHospitalScheduleByAdmin(
+    """병원 일정 ID"""
+    id: Int!
+
+    """예약 불가 종류"""
+    kind: HospitalScheduleKind!
+
+    """예약 불가 사유"""
+    content: String
+  ): Boolean!
+
+  """병원 스케쥴(예약 불가일) 수정 (병원 관리자)"""
+  updateHospitalScheduleByHospitalAdmin(
+    """병원 일정 ID"""
+    id: Int!
+
+    """예약 불가 종류"""
+    kind: HospitalScheduleKind!
+
+    """예약 불가 사유"""
+    content: String
+  ): Boolean!
+
+  """병원 스케쥴(예약 불가일) 삭제 (관리자)"""
+  deleteHospitalScheduleByAdmin(
+    """병원 스케쥴 ID 배열"""
+    ids: [Int!]!
+  ): Boolean!
+
+  """병원 스케쥴(예약 불가일) 삭제 (병원 관리자)"""
+  deleteHospitalScheduleByHospitalAdmin(
+    """병원 스케쥴 ID 배열"""
+    ids: [Int!]!
+  ): Boolean!
+
+  """병원 공휴일 근무 일자 생성 (관리자)"""
+  createHolidayWorkHospitalByAdmin(
+    """병원 코드"""
+    code: Int
+
+    """공휴일"""
+    date: DateTime!
+  ): Boolean!
+
+  """병원 공휴일 근무 일자 생성 (병원 관리자)"""
+  createHolidayWorkHospitalByHospitalAdmin(
+    """병원 코드"""
+    code: Int
+
+    """공휴일"""
+    date: DateTime!
+  ): Boolean!
+
+  """선택 상담 신청 (회원)"""
+  createSelectCounsel(
+    """패키지 ID"""
+    packageId: Int!
+
+    """1희망 일자"""
+    desiredDate1: DateTime!
+
+    """2희망 일자"""
+    desiredDate2: DateTime!
+
+    """우편 번호"""
+    zip: String!
+
+    """주소"""
+    address: String!
+
+    """상세 주소"""
+    addressDetail: String!
+
+    """선택 검사들"""
+    packageChoices: [PackageOnCreateSelectCounselInput!]
+
+    """추가 검사들"""
+    packageAdds: [PackageOnCreateSelectCounselInput!]
+
+    """문의 사항"""
+    inquiry: String
+
+    """국가검진 진행 여부"""
+    isNational: Boolean!
+
+    """추가 예약자 ID"""
+    reserverId: Int
+
+    """주문 번호"""
+    merchantUid: String
+
+    """결제 번호"""
+    impUid: String
+  ): Boolean!
+
+  """간편 상담 신청 (회원)"""
+  createSimpleCounsel(
+    """상담 가능 시간"""
+    counselTime: String!
+
+    """1희망 일자"""
+    desiredDate1: DateTime!
+
+    """2희망 일자"""
+    desiredDate2: DateTime!
+
+    """문의 사항"""
+    inquiry: String!
+
+    """이벤트 ID"""
+    eventId: Int
+  ): Boolean!
+
+  """상담 생성 (관리자)"""
+  createCounselByPlatformAdmin(
+    """패키지 ID"""
+    packageId: Int!
+
+    """1희망 일자"""
+    desiredDate1: DateTime!
+
+    """2희망 일자"""
+    desiredDate2: DateTime!
+
+    """우편 번호"""
+    zip: String
+
+    """주소"""
+    address: String
+
+    """상세 주소"""
+    addressDetail: String
+
+    """선택 검사들"""
+    packageChoices: [PackageOnCreateCounselByPlatformAdminInput!]
+
+    """추가 검사들"""
+    packageAdds: [PackageOnCreateCounselByPlatformAdminInput!]
+
+    """국가검진 진행 여부"""
+    isNational: Boolean!
+
+    """비회원 ID"""
+    reserverId: Int
+
+    """회원 이메일"""
+    userEmail: String
+
+    """결제 방식"""
+    paymentType: PackagePaymentType!
+
+    """상담 내용"""
+    content: String
+  ): Boolean!
+
+  """상담들 검진완료 처리 (관리자)"""
+  updateCounselCheckupComplete(
+    """상담 ID들"""
+    ids: [Int!]!
+  ): Boolean!
+
+  """상담 삭제 (관리자)"""
+  deleteCounselByAdmin(
+    """상담 ID 배열"""
+    ids: [Int!]!
+  ): Boolean!
+
+  """상담 주소 수정 (관리자)"""
+  updateCounselAddressByAdmin(
+    """패키지 ID"""
+    id: Int!
+
+    """우편 번호"""
+    zip: String!
+
+    """주소"""
+    address: String!
+
+    """상세 주소"""
+    addressDetail: String!
+  ): Boolean!
+
+  """상담 패키지 수정 (관리자)"""
+  updateCounselPackageByAdmin(
+    """패키지 ID"""
+    id: Int!
+
+    """수정할 패키지 ID"""
+    packageId: Int!
+
+    """선택 검사들"""
+    packageChoices: [PackageOnUpdateCounselPackageByAdminInput!]
+
+    """추가 검사들"""
+    packageAdds: [PackageOnUpdateCounselPackageByAdminInput!]
+  ): Boolean!
+
+  """상담 패키지 수정 (병원 관리자)"""
+  updateCounselPackageByHospitalAdmin(
+    """패키지 ID"""
+    id: Int!
+
+    """수정할 패키지 ID"""
+    packageId: Int!
+
+    """선택 검사들"""
+    packageChoices: [PackageOnUpdateCounselPackageByAdminInput!]
+
+    """추가 검사들"""
+    packageAdds: [PackageOnUpdateCounselPackageByAdminInput!]
+  ): Boolean!
+
+  """상담 예약 확정일 수정 (관리자)"""
+  updateCounselFixedReservationDateByAdmin(
+    """상담 ID"""
+    id: Int!
+
+    """예약 확정일"""
+    fixedReservationDate: DateTime!
+  ): Boolean!
+
+  """상담 예약 확정일 수정 (병원 관리자)"""
+  updateCounselFixedReservationDateByHospitalAdmin(
+    """상담 ID"""
+    id: Int!
+
+    """예약 확정일"""
+    fixedReservationDate: DateTime!
+  ): Boolean!
+
+  """상담 예약 희망일 수정 (관리자)"""
+  updateCounselDesiredDateByPlatformAdmin(
+    """상담 ID"""
+    id: Int!
+
+    """1희망 일자"""
+    desiredDate1: DateTime!
+
+    """2희망 일자"""
+    desiredDate2: DateTime!
+  ): Boolean!
+
+  """알림톡 재발송 (관리자)"""
+  resendAlarmTalk(
+    """상담 ID"""
+    id: Int!
+  ): Boolean!
+
+  """상담 국가검진 여부 토글 (관리자)"""
+  toggleCounselIsNational(
+    """검진 상담 ID"""
+    id: Int!
+  ): Boolean!
+
+  """상담 전 예약내역 취소 (회원)"""
+  cancelCounselByUser(
+    """상담 id"""
+    id: Int!
+  ): Boolean!
+
+  """상담 결제방식 수정 (관리자)"""
+  updateCounselPaymentTypeByAdmin(
+    """상담 ID"""
+    id: Int!
+
+    """결제방식"""
+    paymentType: PackagePaymentType!
+  ): Boolean!
+
+  """상담 결제방식 수정 (병원 관리자)"""
+  updateCounselPaymentTypeByHospitalAdmin(
+    """상담 ID"""
+    id: Int!
+
+    """결제방식"""
+    paymentType: PackagePaymentType!
+  ): Boolean!
+
+  """상담 현황 생성 (관리자)"""
+  createCounselStatusByAdmin(
+    """상담 ID"""
+    counselId: Int!
+
+    """상담 상태"""
+    type: CounselStatusType!
+
+    """상담 내용"""
+    content: String
+
+    """예약 확정일"""
+    fixedReservationDate: DateTime
+  ): Boolean!
+
+  """상담 현황 생성 (병원관리자)"""
+  createCounselStatusByHospitalAdmin(
+    """상담 ID"""
+    counselId: Int!
+
+    """상담 상태"""
+    type: CounselStatusType!
+
+    """상담 내용"""
+    content: String
+
+    """예약 확정일"""
+    fixedReservationDate: DateTime
+  ): Boolean!
+
+  """상담 현황 상담 내용 수정 (관리자)"""
+  updateCounselStatusByPlatformAdmin(
+    """상담 진행현황 ID"""
+    counselStatusId: Int!
+
+    """상담 내용"""
+    content: String!
+  ): Boolean!
+
+  """상담 현황 상담 내용 수정 (병원 관리자)"""
+  updateCounselStatusByHospitalAdmin(
+    """상담 진행현황 ID"""
+    counselStatusId: Int!
+
+    """상담 내용"""
+    content: String!
+  ): Boolean!
+
+  """병원 관리자 생성 (관리자)"""
+  createHospitalAdmin(
+    """병원 코드"""
+    code: Int!
+
+    """아이디(이메일)"""
+    email: String!
+
+    """이름"""
+    name: String
+
+    """연락처"""
+    phone: String
+
+    """비밀번호"""
+    password: String!
+  ): Boolean!
+
+  """병원 관리자 수정 (관리자)"""
+  updateHospitalAdmin(
+    """아이디(이메일)"""
+    email: String!
+
+    """비밀번호"""
+    password: String
+
+    """이름"""
+    name: String
+
+    """연락처"""
+    phone: String
+  ): Boolean!
+
+  """병원 관리자 삭제 (관리자)"""
+  deleteHospitalAdmin(
+    """아이디(이메일)"""
+    email: String!
+  ): Boolean!
+
+  """기업 생성 (관리자)"""
+  createEnterpriseByAdmin(
+    """회사명"""
+    name: String!
+
+    """우편 번호"""
+    zip: String
+
+    """주소"""
+    address: String
+
+    """상세 주소"""
+    addressDetail: String
+
+    """사업자 번호"""
+    corporateNumber: String!
+
+    """전화번호"""
+    phone: String
+
+    """대표자명"""
+    representative: String
+
+    """담당자명"""
+    managerName: String
+
+    """담당자 연락처"""
+    managerPhone: String
+  ): Boolean!
+
+  """기업 수정 (관리자)"""
+  updateEnterpriseByAdmin(
+    """기업 ID"""
+    id: String!
+
+    """회사명"""
+    name: String
+
+    """우편 번호"""
+    zip: String
+
+    """주소"""
+    address: String
+
+    """상세 주소"""
+    addressDetail: String
+
+    """사업자 번호"""
+    corporateNumber: String
+
+    """전화번호"""
+    phone: String
+
+    """대표자명"""
+    representative: String
+
+    """담당자명"""
+    managerName: String
+
+    """담당자 연락처"""
+    managerPhone: String
+  ): Boolean!
+
+  """기업 사용자 정보 생성 (관리자)"""
+  createEnterprisePersonalInfosByAdmin(
+    """기업 사용자 정보들"""
+    personalInfos: [CreateEnterprisePersonalInfosByAdminInput!]!
+  ): [CreateEnterprisePersonalInfosByAdminOutput!]!
+
+  """오기입된 기업사용자 제거 - (관리자)"""
+  deleteEnterprisePersonalInfoByAdmin(
+    """개인정보 id"""
+    idArr: [Int!]!
+  ): Boolean!
+
+  """기업 추천 코드 발급 (관리자)"""
+  createEnterpriseCodeByAdmin(
+    """기업 추천 코드 발급 (관리자)"""
+    userEmails: [CreateEnterpriseCodeByAdminInput!]!
+
+    """시작일"""
+    startedAt: DateTime!
+
+    """종료일"""
+    endedAt: DateTime!
+  ): Boolean!
+
+  """기업 추천 코드 일괄 발급 (관리자)"""
+  createEnterpriseCodeOfEnterpriseByPlatformAdmin(
+    """기업 ID 배열"""
+    enterpriseIds: [CreateEnterpriseCodeOfEnterpriseByPlatformAdminInput!]!
+
+    """시작일"""
+    startedAt: DateTime!
+
+    """종료일"""
+    endedAt: DateTime!
+  ): Boolean!
+
+  """기업 추천 코드 삭제 (관리자)"""
+  deleteEnterpriseCodeOfEnterpriseByPlatformAdmin(
+    """기업 ID들"""
+    ids: [String!]!
+  ): Boolean!
+
+  """기업/단체 검진 문의 생성 (사용자)"""
+  createEnterpriseCounselByUser(
+    """기업/단체명"""
+    name: String!
+
+    """담당자명"""
+    managerName: String!
+
+    """연락처"""
+    managerPhone: String!
+
+    """이메일"""
+    email: String!
+
+    """검진 인원 수"""
+    memberCount: Int!
+
+    """지역"""
+    region: String!
+
+    """문의 내용"""
+    content: String!
+  ): Boolean!
+
+  """기업/단체 검진 문의 확인 (관리자)"""
+  confirmEnterpriseCounselByAdmin(
+    """기업/단체 검진 문의 ID"""
+    id: Int!
+  ): Boolean!
+
+  """기업/단체 검진 문의 문의 진행사항 수정 (관리자)"""
+  updateEnterpriseCounselMemoByAdmin(
+    """기업/단체 검진 문의 ID"""
+    id: Int!
+
+    """문의 진행 사항"""
+    memo: String!
+  ): Boolean!
+
+  """이용 후기 생성 (회원)"""
+  createReviewByUser(
+    """검진일"""
+    checkupDate: DateTime!
+
+    """병원 코드"""
+    code: Int!
+
+    """이용 후기"""
+    content: String!
+
+    """이용후기 이미지들"""
+    images: [String!]
+  ): Boolean!
+
+  """이용 후기 수정 (회원)"""
+  updateReviewByUser(
+    """이용 후기 ID"""
+    id: Int!
+
+    """검진일"""
+    checkupDate: DateTime
+
+    """병원 코드"""
+    code: Int
+
+    """이용 후기"""
+    content: String
+
+    """이용후기 이미지들"""
+    images: [String!]
+  ): Boolean!
+
+  """이용 후기 삭제 (회원)"""
+  deleteReviewByUser(
+    """이용 후기 ID"""
+    id: Int!
+  ): Boolean!
+
+  """이용 후기 삭제 (관리자)"""
+  deleteReviewByAdmin(
+    """이용 후기 ID"""
+    id: Int!
+  ): Boolean!
+
+  """이용 후기 이미지 업로드 (회원)"""
+  uploadReviewImage(file: Upload!): String!
+
+  """병원 진료 시간 수정 (관리자)"""
+  updateHospitalOfficeHour(
+    """병원 코드"""
+    code: Int!
+
+    """평일 진료 시간"""
+    weekday: String!
+
+    """토요일 진료 시간"""
+    saturday: String!
+
+    """일요일 진료 시간"""
+    sunday: String!
+
+    """공휴일 진료 시간"""
+    holiday: String!
+
+    """점심 시간"""
+    lunchTime: String!
+
+    """휴무"""
+    dayOff: String!
+
+    """야간 진료"""
+    nightClinic: String!
+  ): Boolean!
+
+  """기업 관리자 생성 (관리자)"""
+  createEnterpriseAdmin(
+    """기업 코드"""
+    code: String!
+
+    """아이디(이메일)"""
+    email: String!
+
+    """이름"""
+    name: String
+
+    """연락처"""
+    phone: String
+
+    """비밀번호"""
+    password: String!
+  ): Boolean!
+
+  """기업 관리자 수정 (관리자)"""
+  updateEnterpriseAdmin(
+    """아이디(이메일)"""
+    email: String!
+
+    """비밀번호"""
+    password: String
+
+    """이름"""
+    name: String
+
+    """연락처"""
+    phone: String
+  ): Boolean!
+
+  """기업 관리자 삭제 (관리자)"""
+  deleteEnterpriseAdmin(
+    """아이디(이메일)"""
+    email: String!
+  ): Boolean!
+
+  """추가 예약자 생성 (회원)"""
+  createReserverByUser(
+    """이름"""
+    name: String!
+
+    """생년월일"""
+    birth: DateTime!
+
+    """성별"""
+    gender: Gender!
+
+    """내/외국인 여부"""
+    isForeigner: Boolean!
+
+    """예약자 구분"""
+    relation: String!
+
+    """전화번호"""
+    phone: String
+
+    """이메일"""
+    email: String
+  ): Boolean!
+
+  """추가 예약자 목록 생성 (관리자)"""
+  createReserverByPlatformAdmin(
+    """이름"""
+    name: String!
+
+    """생년월일"""
+    birth: DateTime!
+
+    """성별"""
+    gender: Gender!
+
+    """내/외국인 여부"""
+    isForeigner: Boolean!
+
+    """전화번호"""
+    phone: String
+
+    """이메일"""
+    email: String
+
+    """우편 번호"""
+    zip: String
+
+    """주소"""
+    address: String
+
+    """상세 주소"""
+    addressDetail: String
+
+    """추가 예약자 메모"""
+    memo: String
+  ): Boolean!
+
+  """추가 예약자 삭제 (관리자)"""
+  deleteReserverByPlatformAdmin(
+    """추가 예약자 ID"""
+    id: Int!
+  ): Boolean!
+
+  """추가 예약자 삭제 (회원)"""
+  deleteReserverByUser(
+    """추가 예약자 ID"""
+    id: Int!
+  ): Boolean!
+
+  """추가 예약자 수정 (회원)"""
+  updateReserverByUser(
+    """추가 예약자 ID"""
+    id: Int!
+
+    """이름"""
+    name: String
+
+    """생년월일"""
+    birth: DateTime
+
+    """성별"""
+    gender: Gender
+
+    """내/외국인 여부"""
+    isForeigner: Boolean
+
+    """예약자 구분"""
+    relation: String
+
+    """전화번호"""
+    phone: String
+
+    """이메일"""
+    email: String
+  ): Boolean!
+
+  """추가 예약자 목록 삭제 (관리자)"""
+  updateReserverByPlatformAdmin(
+    """추가 예약자 ID"""
+    id: Int!
+
+    """이름"""
+    name: String
+
+    """생년월일"""
+    birth: DateTime
+
+    """성별"""
+    gender: Gender
+
+    """내/외국인 여부"""
+    isForeigner: Boolean
+
+    """전화번호"""
+    phone: String
+
+    """이메일"""
+    email: String
+
+    """우편 번호"""
+    zip: String
+
+    """주소"""
+    address: String
+
+    """상세 주소"""
+    addressDetail: String
+
+    """추가 예약자 메모"""
+    memo: String
+  ): Boolean!
+
+  """비회원 개인정보 이용동의 알림톡 발송 - (관리자)"""
+  transferPrivacyBizmsg(
+    """사용자 이름"""
+    name: String!
+
+    """전화번호"""
+    phone: String!
+  ): Boolean!
+
+  """비회원 개인정보 이용동의 여부 수정"""
+  updateReserverIsAgree(
+    """암호화 된 사용자 정보"""
+    encUserInfo: String!
+
+    """동의 여부"""
+    isAgree: Boolean!
+  ): Boolean!
+
+  """패키지 찜 토글 (회원)"""
+  togglePackageFavoriteByUser(
+    """패키지 ID"""
+    id: Int!
+  ): Boolean!
+
+  """이벤트 생성 (관리자)"""
+  createEventByPlatformAdmin(
+    """썸네일 이미지명"""
+    thumbnail: String!
+
+    """배너 이미지명"""
+    bannerImage: String!
+
+    """제목"""
+    title: String!
+
+    """내용"""
+    content: String!
+
+    """패키지 ID 배열"""
+    packageIds: [Int!]!
+  ): Boolean!
+
+  """이벤트 수정 (관리자)"""
+  updateEventByPlatformAdmin(
+    """이벤트 ID"""
+    id: Int!
+
+    """썸네일 이미지명"""
+    thumbnail: String
+
+    """배너 이미지명"""
+    bannerImage: String
+
+    """제목"""
+    title: String
+
+    """내용"""
+    content: String
+
+    """패키지 ID 배열"""
+    packageIds: [Int!]!
+  ): Boolean!
+
+  """이벤트 삭제 (관리자)"""
+  deleteEventByPlatformAdmin(
+    """이벤트 ID"""
+    id: Int!
+  ): Boolean!
+
+  """이벤트 순서 변경 (관리자)"""
+  updateEventIndexByPlatformAdmin(
+    """이벤트 ID 배열"""
+    ids: [Int!]!
+  ): Boolean!
+
+  """이벤트 이미지 업로드 (관리자)"""
+  uploadEventImage(file: Upload!): String!
+
+  """검진 대분류 등록 (관리자)"""
+  createCheckupLargeType(
+    """검진 대분류명"""
+    name: String!
+  ): Boolean!
+
+  """검진 대분류 수정 (관리자)"""
+  updateCheckupLargeType(
+    """검진 대분류 ID"""
+    id: Int!
+
+    """검진 대분류명"""
+    name: String!
+  ): Boolean!
+
+  """프로모션 생성 (관리자)"""
+  createPromotion(
+    """제목"""
+    title: String!
+
+    """내용"""
+    content: String!
+
+    """고정 여부"""
+    isFix: Boolean
+
+    """시작일"""
+    startedAt: DateTime!
+
+    """종료일"""
+    endedAt: DateTime!
+    thumbnailImage: Upload!
+    bannerImage: Upload!
+  ): Boolean!
+
+  """프로모션 수정 (관리자)"""
+  updatePromotion(
+    """프로모션 ID"""
+    id: Int!
+
+    """제목"""
+    title: String
+
+    """내용"""
+    content: String
+
+    """고정 여부"""
+    isFix: Boolean
+
+    """시작일"""
+    startedAt: DateTime
+
+    """종료일"""
+    endedAt: DateTime
+
+    """썸네일 이미지"""
+    thumbnailImage: Upload
+
+    """배너 이미지"""
+    bannerImage: Upload
+  ): Boolean!
+
+  """프로모션 이미지 업로드 (관리자)"""
+  uploadPromotionImage(file: Upload!): String!
+
+  """상품 생성 (관리자)"""
+  createGift(
+    """상품명"""
+    name: String!
+
+    """가격"""
+    price: String!
+
+    """최소 수량"""
+    minQuantity: Int!
+
+    """최대 수량"""
+    maxQuantity: Int = null
+
+    """상세 정보"""
+    info: String!
+
+    """노출 여부"""
+    isVisible: Boolean!
+
+    """상품 고시"""
+    giftFiles: [GiftFileOnCreateGiftInput!]!
+
+    """상품 고시"""
+    giftNotifications: [GiftNotificationCreateGiftInput!]!
+  ): Boolean!
+
+  """상품 수정 (관리자)"""
+  updateGift(
+    """상품 ID"""
+    id: Int!
+
+    """노출 순서"""
+    index: Int = 0
+
+    """상품명"""
+    name: String!
+
+    """가격"""
+    price: String!
+
+    """최소 수량"""
+    minQuantity: Int!
+
+    """최대 수량"""
+    maxQuantity: Int = null
+
+    """상세 정보"""
+    info: String!
+
+    """노출 여부"""
+    isVisible: Boolean!
+  ): Boolean!
+
+  """상품 삭제 (관리자)"""
+  deleteGift(
+    """상품 ID"""
+    id: Int!
+  ): Boolean!
+
+  """법인 생성 (관리자)"""
+  createCorporation(
+    """법인 로그인 ID"""
+    loginId: String!
+
+    """사업자 번호"""
+    corporateNumber: String!
+
+    """법인명"""
+    name: String!
+
+    """우편번호"""
+    zip: String = null
+
+    """주소"""
+    address: String = null
+
+    """상세주소"""
+    addressDetail: String = null
+
+    """대표자명"""
+    representative: String!
+
+    """연락처"""
+    representativePhone: String!
+  ): Boolean!
+
+  """법인 수정 (관리자)"""
+  updateCorporation(
+    """법인 로그인 ID"""
+    loginId: String!
+
+    """사업자 번호"""
+    corporateNumber: String!
+
+    """법인명"""
+    name: String!
+
+    """우편번호"""
+    zip: String = null
+
+    """주소"""
+    address: String = null
+
+    """상세주소"""
+    addressDetail: String = null
+
+    """대표자명"""
+    representative: String!
+
+    """연락처"""
+    representativePhone: String!
+  ): Boolean!
+
+  """법인 삭제 (관리자)"""
+  deleteCorporation(
+    """법인 ID"""
+    loginId: String!
+  ): Boolean!
+
+  """비밀번호 변경 (법인)"""
+  updatePasswordByCorporation(
+    """현재 비밀번호"""
+    currentPassword: String!
+
+    """새로운 비밀번호"""
+    newPassword: String!
+  ): Boolean!
+
+  """상품 이미지 생성 (관리자)"""
+  createGiftFile(
+    """상품 ID"""
+    giftId: Int!
+
+    """파일명"""
+    name: String!
+  ): Boolean!
+
+  """상품 이미지 수정 (관리자)"""
+  updateGiftFile(
+    """상품 파일 ID"""
+    id: Int!
+
+    """파일명"""
+    name: String!
+  ): Boolean!
+
+  """상품 이미지 삭제 (관리자)"""
+  deleteGiftFile(
+    """상품 파일 ID"""
+    id: Int!
+  ): Boolean!
+
+  """상품 이미지 업로드 (관리자)"""
+  uploadGiftFile(file: Upload!): String!
+
+  """상품 고시 생성 (관리자)"""
+  createGiftNotification(
+    """상품 ID"""
+    giftId: Int!
+
+    """제목"""
+    title: String!
+
+    """내용"""
+    content: String!
+  ): Boolean!
+
+  """상품 고시 수정 (관리자)"""
+  updateGiftNotification(
+    """상품 ID"""
+    giftId: Int!
+
+    """데이터"""
+    inputs: [UpdateGiftNotificationInput!]!
+  ): Boolean!
+
+  """상품 고시 삭제 (관리자)"""
+  deleteGiftNotification(
+    """상품 ID"""
+    giftId: Int!
+
+    """데이터"""
+    inputs: [DeleteGiftNotificationInput!]!
+  ): Boolean!
+
+  """선물하기 (회원)"""
+  createGiftOrderByUser(
+    """imp uid"""
+    impUid: String!
+  ): Boolean!
+
+  """선물하기 (법인)"""
+  createGiftOrderByCorporation(
+    """imp uid"""
+    impUid: String!
+  ): Boolean!
+
+  """선물하기 취소 (회원)"""
+  cancelGiftOrderByUser(
+    """선물하기 코드"""
+    code: String!
+  ): Boolean!
+
+  """기프티콘 환불 요청 (회원)"""
+  requestRefundGifticonByUser(
+    """기프티콘 코드"""
+    code: String!
+  ): Boolean!
+
+  """기프티콘 환불 요청 처리 (관리자)"""
+  treatRequestRefundGifticonByAdmin(
+    """선물하기 코드"""
+    code: String!
+
+    """승인 상태"""
+    isApproved: Boolean!
+  ): Boolean!
+
+  """계좌 등록"""
+  createAccountByUser(
+    """계좌 번호"""
+    accountNumber: String!
+
+    """생년월일 (YYMMDD)"""
+    birth: String!
+
+    """은행 코드"""
+    bankCode: String!
+  ): Boolean!
+
+  """계좌 수정"""
+  updateAccountByUser(
+    """ID"""
+    id: Int!
+
+    """계좌 번호"""
+    accountNumber: String!
+
+    """생년월일 (YYMMDD)"""
+    birth: String!
+
+    """은행 코드"""
+    bankCode: String!
+  ): Boolean!
+
+  """계좌 삭제"""
+  deleteAccountByUser(
+    """ID"""
+    id: Int!
+  ): Boolean!
+}
+
+input DeleteUserEnterpriseCodeByPlatformAdminInput {
+  """이메일"""
+  email: String!
+
+  """기업 추천 코드"""
+  enterpriseCode: String!
+}
+
+"""The `Upload` scalar type represents a file upload."""
+scalar Upload
+
+"""병원 생성 (관리자) - 진료 시간 input"""
+input HospitalOfficeHourOnCreateHospitalByAdminInput {
+  """평일 진료 시간"""
+  weekday: String!
+
+  """토요일 진료 시간"""
+  saturday: String!
+
+  """일요일 진료 시간"""
+  sunday: String!
+
+  """공휴일 진료 시간"""
+  holiday: String!
+
+  """점심 시간"""
+  lunchTime: String!
+
+  """휴무"""
+  dayOff: String!
+
+  """야간 진료"""
+  nightClinic: String!
+}
+
+"""병원 생성 (관리자) - 진료 항목 input"""
+input ClinicTypeOnCreateHospitalByAdminInput {
+  """진료 항목 ID"""
+  id: Int!
+}
+
+"""병원 생성 (관리자) - 의료 장비 input"""
+input ClinicDeviceOnCreateHospitalByAdminInput {
+  """의료 장비 ID"""
+  id: Int!
+}
+
+input UpdateInquiryCategoryIdInput {
+  """제휴문의 카테고리 ID"""
+  id: Int!
+}
+
+input UpdateHospitalClinicTypesInput {
+  """진료 항목 ID"""
+  id: Int!
+
+  """진료 여부"""
+  isActive: Boolean!
+}
+
+input UpdateClinicTypeIndexInput {
+  """진료항목 ID"""
+  id: Int!
+}
+
+"""패키지 등록 (관리자) input"""
+input EnterpriseOnCreatePackageByAdminInput {
+  """기업 ID"""
+  id: String!
+}
+
+"""패키지 등록 (관리자) input - 기본 검사"""
+input PackageBaseOnCreatePackageByAdminInput {
+  """기본 검사명"""
+  name: String!
+  lists: [CheckupSmallTypeOnCreatePackageByAdminInput!]!
+}
+
+input CheckupSmallTypeOnCreatePackageByAdminInput {
+  """세부 항목 ID"""
+  checkupSmallTypeId: Int!
+}
+
+"""패키지 등록 (관리자) input - 선택 검사"""
+input PackageChoiceOnCreatePackageByAdminInput {
+  """선택 검사명"""
+  name: String!
+
+  """선택 검사 개수"""
+  requiredChoiceCount: Int!
+  lists: [CheckupSmallTypeOnCreatePackageByAdminInput!]!
+}
+
+"""패키지 등록 (관리자) input - 추가 검사"""
+input PackageAddOnCreatePackageByAdminInput {
+  """추가 검사명"""
+  name: String!
+  lists: [AddCheckupSmallTypeOnCreatePackageByAdminInput!]!
+}
+
+input AddCheckupSmallTypeOnCreatePackageByAdminInput {
+  """세부 항목 ID"""
+  checkupSmallTypeId: Int!
+
+  """가격"""
+  price: String
+
+  """매출 포함 여부"""
+  isSales: Boolean
+}
+
+"""패키지 등록 (관리자) input"""
+input EnterpriseOnUpdatePackageByAdminInput {
+  """기업 ID"""
+  id: String!
+}
+
+input CreatePackageClassInput {
+  """세부 항목 ID"""
+  checkupSmallTypeId: Int!
+
+  """가격"""
+  price: String
+
+  """매출 포함 여부"""
+  isSales: Boolean
+}
+
+input UpdatePackageClassInput {
+  """세부 항목 ID"""
+  checkupSmallTypeId: Int!
+
+  """가격"""
+  price: String
+
+  """매출 포함 여부"""
+  isSales: Boolean
+}
+
+input UpdateHospitalClinicDevicesInput {
+  """의료 장비 ID"""
+  id: Int!
+
+  """진료 여부"""
+  isActive: Boolean!
+}
+
+input UpdateCheckupMediumTypeIndexInput {
+  """검진 중분류 ID"""
+  id: Int!
+}
+
+input CreateHospitalScheduleInput {
+  """예약 불가일"""
+  date: DateTime!
+}
+
+"""상담 신청 input - 검사별 세부 항목 배열"""
+input PackageOnCreateSelectCounselInput {
+  """검사 ID"""
+  id: Int!
+
+  """세부 항목 ID 배열"""
+  lists: [ListOnCreateSelectCounselInput!]!
+}
+
+"""상담 신청 input - 세부 항목"""
+input ListOnCreateSelectCounselInput {
+  """세부 항목 ID"""
+  checkupSmallTypeId: Int!
+}
+
+"""상담 생성 (관리자) input - 검사별 세부 항목 배열"""
+input PackageOnCreateCounselByPlatformAdminInput {
+  """검사 ID"""
+  id: Int!
+
+  """세부 항목 ID 배열"""
+  lists: [ListOnCreateSelectCounselInput!]!
+}
+
+"""상담 수정 input - 검사별 세부 항목 배열"""
+input PackageOnUpdateCounselPackageByAdminInput {
+  """검사 ID"""
+  id: Int!
+
+  """세부 항목 ID 배열"""
+  lists: [ListOnUpdateCounselPackageByAdminInput!]!
+}
+
+"""상담 수정 input - 세부 항목"""
+input ListOnUpdateCounselPackageByAdminInput {
+  """세부 항목 ID"""
+  checkupSmallTypeId: Int!
+}
+
+"""기업 사용자 정보 생성 (관리자) input"""
+input CreateEnterprisePersonalInfosByAdminInput {
+  """이름"""
+  name: String!
+
+  """연락처"""
+  phone: String!
+
+  """생년월일"""
+  birth: String!
+
+  """기업명"""
+  enterpriseName: String!
+
+  """기업 코드"""
+  enterpriseCode: String!
+
+  """기본 지원금"""
+  basicMoney: String
+}
+
+"""기업 추천 코드 발급 input"""
+input CreateEnterpriseCodeByAdminInput {
+  """이메일"""
+  email: String!
+}
+
+"""기업들 추천 코드 발급 input"""
+input CreateEnterpriseCodeOfEnterpriseByPlatformAdminInput {
+  """기업 ID"""
+  id: String!
+}
+
+input GiftFileOnCreateGiftInput {
+  """파일명"""
+  name: String!
+}
+
+input GiftNotificationCreateGiftInput {
+  """제목"""
+  title: String!
+
+  """내용"""
+  content: String!
+}
+
+input UpdateGiftNotificationInput {
+  """상품 고시 ID"""
+  id: Int = null
+
+  """제목"""
+  title: String!
+
+  """내용"""
+  content: String!
+}
+
+input DeleteGiftNotificationInput {
+  """상품 고시 ID"""
+  id: Int!
+}
+
+type Subscription {
+  """1:1문의 미답변 개수 구독"""
+  seeCountNotReplyUserInquirySub: Int!
+
+  """제휴문의 미답변 개수 구독"""
+  seeCountNotConfirmedPartnershipInquirySub: Int!
+
+  """상담 대기 개수 구독"""
+  seeCountWaitCounselSub: Int!
+
+  """상담 병원 전달 완료 개수 구독"""
+  seeCountTransferCompleteCounselSub: Int!
+
+  """기업/단체 상담 미확인 개수 구독"""
+  seeCountNotConfirmedEnterpriseCounselSub: Int!
+
+  """환불 요청 대기 개수 구독"""
+  seeRefundWaitCountSub: Int!
+}

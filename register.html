@@ -1,0 +1,54 @@
+<html>
+  <div class="form-container">
+    <h1>반려견 종합서비스 테스트 페이지</h1>
+    <br />
+
+    <h2>회원가입</h2>
+    <form id="registerForm">
+      <label for="registerUsername">ID :</label><br />
+      <input type="text" id="registerUsername" name="username" required /><br />
+      <label for="registerPassword">PW :</label><br />
+      <input
+        type="password"
+        id="registerPassword"
+        name="password"
+        required
+      /><br />
+      <label for="ex1">예시1 :</label><br />
+      <input type="text" id="ex1" name="ex1" required /><br />
+      <label for="ex2">예시2 :</label><br />
+      <input type="text" id="ex2" name="ex2" required /><br />
+
+      <button type="submit" style="margin-top: 10px">회원가입</button>
+    </form>
+    <div>
+      <a href="index.html">로그인</a>
+    </div>
+  </div>
+  <script>
+    let loggedInUser;
+
+    // 회원가입 폼 이벤트 리스너
+    document
+      .getElementById('registerForm')
+      .addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const username = document.getElementById('registerUsername').value;
+        const password = document.getElementById('registerPassword').value;
+        const ex1 = document.getElementById('ex1').value;
+        const ex2 = document.getElementById('ex2').value;
+
+        fetch('/users/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ username, password, ex1, ex2 }),
+        })
+          .then((response) => response.json())
+          .then((data) => alert(data.message))
+          .catch((error) => console.error('Error:', error));
+      });
+  </script>
+</html>

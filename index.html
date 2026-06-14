@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>반려견 종합서비스 테스트</title>
+    <style>
+      .container {
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-start;
+      }
+
+      .form-container {
+        width: 45%;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>반려견 종합서비스 테스트 페이지</h1>
+    <br />
+    
+
+      <!-- 로그인 폼 -->
+      <div class="form-container">
+        <h2>로그인</h2>
+        <form id="loginForm">
+          <label for="loginUsername">ID :</label><br />
+          <input
+            type="text"
+            id="loginUsername"
+            name="username"
+            required
+          /><br />
+          <label for="loginPassword">PW :</label><br />
+          <input
+            type="password"
+            id="loginPassword"
+            name="password"
+            required
+          /><br /><br />
+          <button type="submit">로그인</button>
+          
+        </form>
+        <div style="margin-top:10px">
+            <a href="register.html">회원가입</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let loggedInUser;
+
+     
+      // 로그인 폼 이벤트 리스너
+      document
+        .getElementById('loginForm')
+        .addEventListener('submit', function (event) {
+          event.preventDefault();
+
+          const username = document.getElementById('loginUsername').value;
+          const password = document.getElementById('loginPassword').value;
+
+          fetch('/users/login', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ username, password }),
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              alert(data.message);
+              if (data.user) {
+                loggedInUser = data.user;
+                window.location.href = 'http://192.168.43.22:8000/index.html';
+              }
+            })
+            .catch((error) => console.error('Error:', error));
+        });
+
+
+      document
+        .getElementById('roleForm')
+        .addEventListener('submit', function (event) {
+          event.preventDefault();
+
+          const role = document.getElementById('role').value;
+          const info1 = document.getElementById('info1').value;
+          const info2 = document.getElementById('info2').value;
+          const info3 = document.getElementById('info3').value;
+          const info4 = document.getElementById('info4').value;
+
+          fetch(`/users/role/${loggedInUser.id}`, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ role, info1, info2, info3, info4 }),
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              alert(data.message);
+              if (data.success) {
+                goToHomePage(); // 역할 선택 완료 시 처음 화면으로 이동
+              }
+            })
+            .catch((error) => console.error('Error:', error));
+        });
+
+      // 처음 화면으로 이동하는 함수
+      function goToHomePage() {
+        window.location.href = 'http://localhost:3000/'; // 페이지를 처음 화면으로 리다이렉트
+      }
+    </script>
+  </body>
+</html>

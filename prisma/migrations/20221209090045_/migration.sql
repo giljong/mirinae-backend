@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE `package` ADD COLUMN `paymentType` ENUM('ONSITE', 'ADVANCE') NOT NULL DEFAULT 'ONSITE';
